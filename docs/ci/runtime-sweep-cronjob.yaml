@@ -1,0 +1,54 @@
+# Scheduled Runtime Sweep CronJob (Mode B): scans live host:port endpoints with OpenSSL 3.5+
+# Non-root, read-only root filesystem, zero cluster privileges.
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: qwrap-runtime-sweep
+  namespace: security-ops
+spec:
+  schedule: "0 3 * * *"
+  concurrencyPolicy: Forbid
+  jobTemplate:
+    spec:
+      template:
+        spec:
+          restartPolicy: OnFailure
+          automountServiceAccountToken: false
+          securityContext:
+            runAsNonRoot: true
+            runAsUser: 10001
+            runAsGroup: 10001
+            seccompProfile:
+              type: RuntimeDefault
+          containers:
+            - name: qwrap
+              image: ghcr.io/miraishala/qwrap:0.1.0
+              args:
+                - run
+                - --config
+                - /etc/qwrap/qwrap.yaml
+                - --format
+                - json
+                - --output
+                - /out/latest.qbom.json
+              securityContext:
+                allowPrivilegeEscalation: false
+                readOnlyRootFilesystem: true
+                capabilities:
+                  drop: ["ALL"]
+              volumeMounts:
+                - name: cfg
+                  mountPath: /etc/qwrap
+                  readOnly: true
+                - name: out
+                  mountPath: /out
+                - name: tmp
+                  mountPath: /tmp
+          volumes:
+            - name: cfg
+              configMap:
+                name: qwrap-sweep-config
+            - name: out
+              emptyDir: {}
+            - name: tmp
+              emptyDir: {}

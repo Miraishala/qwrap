@@ -1,0 +1,69 @@
+catalog: provider
+provider: aws
+version: "1.0.0"
+resources:
+  - type: aws_lb_listener
+    category: web_cloud
+    protocol_attr: protocol
+    tls_protocols: ["HTTPS", "TLS"]
+    tls_policy_attr: ssl_policy
+    default_policy: ELBSecurityPolicy-2016-08
+    exposure_default: untrusted
+    wrap_via: managed_edge_policy
+  - type: aws_cloudfront_distribution
+    category: web_cloud
+    tls_policy_attr: viewer_certificate.minimum_protocol_version
+    default_policy: CloudFront-Viewer-Default-PQ
+    exposure_default: untrusted
+    wrap_via: managed_edge_policy
+    origin_leg:
+      block: origin
+      protocol_attr: custom_origin_config.origin_protocol_policy
+      tls_protocols: ["https-only", "match-viewer"]
+      tls_policy_attr: custom_origin_config.origin_ssl_protocols
+      default_policy: Origin-TLS-1.2-Classical
+      exposure_default: untrusted
+      wrap_via: self_hosted_gateway
+
+tls_policies:
+  ELBSecurityPolicy-2016-08:
+    min_protocol: tls1.2
+    max_protocol: tls1.2
+    key_exchange: ["P-256", "P-384", "RSA-2048"]
+    pqc_supported: false
+    cnsa2_compliant: false
+  ELBSecurityPolicy-TLS13-1-2-2021-06:
+    min_protocol: tls1.2
+    max_protocol: tls1.3
+    key_exchange: ["X25519", "P-256", "P-384"]
+    pqc_supported: false
+    cnsa2_compliant: false
+  ELBSecurityPolicy-TLS13-1-2-Res-PQ-2025-09:
+    min_protocol: tls1.2
+    max_protocol: tls1.3
+    key_exchange: ["X25519MLKEM768", "SecP256r1MLKEM768", "SecP384r1MLKEM1024"]
+    pqc_supported: true
+    cnsa2_compliant: false
+  ELBSecurityPolicy-TLS13-1-2-Res-FIPS-PQ-2025-09:
+    min_protocol: tls1.2
+    max_protocol: tls1.3
+    key_exchange: ["SecP384r1MLKEM1024", "SecP256r1MLKEM768"]
+    pqc_supported: true
+    cnsa2_compliant: true
+  CloudFront-Viewer-Default-PQ:
+    min_protocol: tls1.2
+    max_protocol: tls1.3
+    key_exchange: ["X25519MLKEM768"]
+    pqc_supported: true
+    cnsa2_compliant: false
+  Origin-TLS-1.2-Classical:
+    min_protocol: tls1.2
+    max_protocol: tls1.2
+    key_exchange: ["X25519", "P-256"]
+    pqc_supported: false
+    cnsa2_compliant: false
+
+recommended_policies:
+  commercial-hybrid: ELBSecurityPolicy-TLS13-1-2-Res-PQ-2025-09
+  cnsa2-hybrid: ELBSecurityPolicy-TLS13-1-2-Res-FIPS-PQ-2025-09
+  cnsa2-pure: null

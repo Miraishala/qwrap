@@ -1,0 +1,159 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://qbom.dev/schemas/qbom-1.0.schema.json",
+  "title": "QBOM 1.0 Quantum-Risk Bill of Materials",
+  "type": "object",
+  "required": ["qbomVersion", "metadata", "cbom", "assets", "tracks", "metrics"],
+  "additionalProperties": false,
+  "properties": {
+    "qbomVersion": { "const": "1.0.0" },
+    "metadata": {
+      "type": "object",
+      "required": ["tool", "catalogs", "scanners", "parameters", "contentSha512"],
+      "properties": {
+        "tool": {
+          "type": "object",
+          "required": ["name", "version"],
+          "properties": {
+            "name": { "type": "string" },
+            "version": { "type": "string" }
+          }
+        },
+        "ruleset": {
+          "type": ["object", "null"],
+          "properties": {
+            "version": { "type": "string" },
+            "sha512": { "type": "string" }
+          }
+        },
+        "catalogs": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["name", "version", "sha512"]
+          }
+        },
+        "scanners": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["name", "version", "capabilities"]
+          }
+        },
+        "parameters": { "type": "object" },
+        "partial": { "type": "boolean" },
+        "scanErrors": { "type": "array", "items": { "type": "string" } },
+        "contentSha512": { "type": "string", "pattern": "^[0-9a-f]{128}$" }
+      }
+    },
+    "cbom": { "type": "object" },
+    "assets": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "bomRef",
+          "fingerprint",
+          "locator",
+          "function",
+          "algorithm",
+          "quantumStatus",
+          "protocol",
+          "exposure",
+          "classification",
+          "status",
+          "track",
+          "evidence"
+        ],
+        "properties": {
+          "bomRef": { "type": "string" },
+          "fingerprint": { "type": "string", "pattern": "^[0-9a-f]{128}$" },
+          "locator": { "type": "string" },
+          "file": { "type": ["string", "null"] },
+          "line": { "type": ["integer", "null"] },
+          "function": { "enum": ["key_exchange", "authentication", "symmetric", "hash", "protocol"] },
+          "algorithm": { "type": "string" },
+          "quantumStatus": { "enum": ["shor_broken", "grover_weakened", "safe", "unknown"] },
+          "nistCategory": { "type": ["integer", "null"] },
+          "cnsa2Approved": { "type": "boolean" },
+          "protocol": { "type": "string" },
+          "category": { "type": "string" },
+          "exposure": {
+            "type": "object",
+            "required": ["value", "provenance"],
+            "properties": {
+              "value": { "enum": ["untrusted", "trusted", "unknown"] },
+              "provenance": { "type": "string" }
+            }
+          },
+          "shelfLifeYears": {
+            "type": ["object", "null"],
+            "required": ["value", "provenance"],
+            "properties": {
+              "value": { "type": "string" },
+              "provenance": { "type": "string" }
+            }
+          },
+          "blockers": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["type", "provenance"],
+              "properties": {
+                "type": { "enum": ["hardware", "vendor", "protocol", "non_updatable"] },
+                "provenance": { "type": "string" }
+              }
+            }
+          },
+          "mosca": { "type": ["object", "null"] },
+          "priority": { "type": ["string", "null"], "enum": ["critical", "high", "medium", "low", "info", null] },
+          "recommendation": { "type": ["object", "null"] },
+          "classification": { "enum": ["classified", "unclassified"] },
+          "owner": { "type": ["string", "null"] },
+          "status": { "enum": ["open", "wrapped", "native", "accepted"] },
+          "sunsetDate": { "type": ["string", "null"] },
+          "identityContinuity": { "enum": ["preserved", "propagated", "lost", "unknown"] },
+          "track": {
+            "enum": [
+              "in_scope",
+              "signatures_pki",
+              "firmware_hrot",
+              "data_at_rest",
+              "code_crypto",
+              "inside_wrapper"
+            ]
+          },
+          "provider": { "type": ["string", "null"] },
+          "resourceType": { "type": ["string", "null"] },
+          "policyName": { "type": ["string", "null"] },
+          "wrapVia": { "type": ["string", "null"], "enum": ["managed_edge_policy", "self_hosted_gateway", "ipsec_tunnel", null] },
+          "evidence": { "type": "array" },
+          "attributes": { "type": "object" }
+        }
+      }
+    },
+    "tracks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "status", "assetCount"],
+        "properties": {
+          "id": { "type": "string" },
+          "status": { "enum": ["in_scope", "out_of_scope_separate_track"] },
+          "assetCount": { "type": "integer", "minimum": 0 },
+          "note": { "type": "string" }
+        }
+      }
+    },
+    "metrics": {
+      "type": "object",
+      "required": ["assets", "byPriority", "byAction", "unclassified"],
+      "properties": {
+        "assets": { "type": "integer", "minimum": 0 },
+        "byPriority": { "type": "object" },
+        "byAction": { "type": "object" },
+        "unclassified": { "type": "integer", "minimum": 0 }
+      }
+    }
+  }
+}

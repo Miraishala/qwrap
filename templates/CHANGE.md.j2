@@ -1,0 +1,45 @@
+# QWrap Generated Change Proposal (Human Approval Required)
+
+> **Guardrail**: `qwrap generate` writes configuration files and unified diffs ONLY. Nothing has been applied to live infrastructure, gateways, or trust anchors.
+
+- **Tool**: `qwrap {{ tool_version }}`
+- **Policy file**: `{{ policy_path }}`
+- **Generated files**: {{ artifacts | length }}
+- **Integrity digest**: NSA CNSA 2.0 `SHA-512` (FIPS 180-4)
+
+## Required Human Approvals
+- [ ] Security Engineering: verify crypto profile and full NSA CNSA 2.0 suite (`ML-KEM-1024`, `ML-DSA-87`, `LMS/XMSS`, `AES-256-GCM`, `SHA-512/SHA-384`).
+- [ ] Platform / Network Engineering: review HA topology, MTU/fragmentation impact, and rollback plan.
+- [ ] Workload Owner(s): confirm sunset dates and client identity propagation behavior.
+
+## Workloads
+| Workload | Target | Mode | Topology | Profile | CNSA 2.0 | Signature | Hash | Identity | Sunset |
+|---|---|---|---|---|---|---|---|---|---|
+{% for item in items %}
+| `{{ item.workload.name }}` | `{{ item.workload.target }}` | `{{ item.workload.mode }}` | `{{ item.workload.topology }}` | `{{ item.workload.profile }}` | `{{ item.profile.cnsa2_compliant }}` | `{{ item.profile.signature_algorithm }}` | `{{ item.profile.hash_algorithm }}` | `{{ item.workload.identity }}` | `{{ item.workload.sunset }}` |
+{% endfor %}
+
+## Compliance & Identity Notes
+{% for item in items %}
+### `{{ item.workload.name }}`
+- **Compliance**: {{ item.profile.compliance_note }}
+- **Firmware signing track**: `{{ item.profile.firmware_signature_algorithms | join(', ') }}` (NIST SP 800-208 / FIPS 204).
+- **Identity continuity**: {% if item.workload.identity == 'none' %}**LOST** — client TLS identity is terminated at the gateway without propagation.{% else %}**PROPAGATED** via `{{ item.workload.identity }}`.{% endif %}
+
+- **Progression path**: change `mode: gateway_wrap` to `mode: native_pqc` in `qwrap-policy.yaml` once the workload supports native PQC, before sunset `{{ item.workload.sunset }}`.
+
+{% endfor %}
+
+## Explicitly NOT Covered by the Encapsulation Layer (Separate Tracks)
+- **Digital signatures & PKI / trust anchors**: migrate certificates and CAs to **ML-DSA-87** (FIPS 204) on the `signatures_pki` track.
+- **Firmware signing & hardware roots of trust**: adopt **LMS / XMSS** (SP 800-208) or **ML-DSA-87** (flagged by NSA PP-26-4956); address via procurement and `firmware_hrot` track.
+- **Data at rest**: storage, databases, backups, and KMS envelope encryption using **AES-256** (`data_at_rest` track).
+- **Application-level crypto**: code-level asymmetric crypto (`code_crypto` track).
+- **Traffic inside the wrapper**: east-west traffic behind the gateway remains classical until migrated to `native_pqc`.
+
+## Generated Artifacts (SHA-512)
+| Path | Kind | SHA-512 |
+|---|---|---|
+{% for a in artifacts %}
+| `{{ a.path }}` | `{{ a.kind }}` | `{{ a.sha512 }}` |
+{% endfor %}

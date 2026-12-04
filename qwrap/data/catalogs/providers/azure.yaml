@@ -1,0 +1,53 @@
+catalog: provider
+provider: azure
+version: "1.0.0"
+resources:
+  - type: azurerm_cdn_frontdoor_custom_domain
+    category: web_cloud
+    tls_policy_attr: tls.minimum_tls_version
+    default_policy: AzureFD-TLS12-Classical
+    exposure_default: untrusted
+    wrap_via: managed_edge_policy
+  - type: azurerm_application_gateway
+    category: web_cloud
+    tls_policy_attr: ssl_policy.policy_name
+    default_policy: AppGwSslPolicy20220101
+    exposure_default: untrusted
+    wrap_via: self_hosted_gateway
+
+tls_policies:
+  AzureFD-TLS12-Classical:
+    min_protocol: tls1.2
+    max_protocol: tls1.3
+    key_exchange: ["X25519", "P-256", "P-384"]
+    pqc_supported: false
+    cnsa2_compliant: false
+  TLS12:
+    min_protocol: tls1.2
+    max_protocol: tls1.3
+    key_exchange: ["X25519", "P-256"]
+    pqc_supported: false
+    cnsa2_compliant: false
+  AzureFD-PQ-Hybrid-2025:
+    min_protocol: tls1.3
+    max_protocol: tls1.3
+    key_exchange: ["X25519MLKEM768", "SecP384r1MLKEM1024"]
+    pqc_supported: true
+    cnsa2_compliant: false
+  AzureFD-PQ-CNSA2-Hybrid:
+    min_protocol: tls1.3
+    max_protocol: tls1.3
+    key_exchange: ["SecP384r1MLKEM1024"]
+    pqc_supported: true
+    cnsa2_compliant: true
+  AppGwSslPolicy20220101:
+    min_protocol: tls1.2
+    max_protocol: tls1.3
+    key_exchange: ["P-256", "P-384"]
+    pqc_supported: false
+    cnsa2_compliant: false
+
+recommended_policies:
+  commercial-hybrid: AzureFD-PQ-Hybrid-2025
+  cnsa2-hybrid: AzureFD-PQ-CNSA2-Hybrid
+  cnsa2-pure: null

@@ -1,0 +1,8 @@
+catalog: cnsa_timeline
+version: "1.0.0"
+source: "NSA-CNSA2"
+deadlines:
+  networking_vpn: "2030-12-31"
+  web_cloud: "2033-12-31"
+  software_firmware: "2030-12-31"
+  default: "2030-12-31"

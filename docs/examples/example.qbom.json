@@ -1,0 +1,4820 @@
+{
+  "assets": [
+    {
+      "algorithm": "X25519MLKEM768",
+      "attributes": {},
+      "blockers": [],
+      "bomRef": "crypto:bc963cee893e4265",
+      "category": "web_cloud",
+      "classification": "classified",
+      "cnsa2Approved": false,
+      "evidence": [
+        {
+          "file": "envoy/gateway.yaml",
+          "line": 1,
+          "raw": "ecdh_curves: ['X25519MLKEM768']",
+          "scanner": "envoy"
+        }
+      ],
+      "exposure": {
+        "provenance": "boundary_rule:path:envoy/**",
+        "value": "trusted"
+      },
+      "file": "envoy/gateway.yaml",
+      "fingerprint": "bc963cee893e4265b8e49789adc67d170495216dbc2074f27a6c073a3f418fcee89b2705d5cda18b36a8b3fa689674d3bfe6a0415f379b85c9e099cc8267a470",
+      "function": "key_exchange",
+      "identityContinuity": "propagated",
+      "line": 1,
+      "locator": "envoy/gateway.yaml#static_resources.listeners[pqc_ingress].filter_chains[0].transport_socket.typed_config.ecdh_curves[X25519MLKEM768]",
+      "mosca": {
+        "atRisk": true,
+        "marginYears": "1.92",
+        "x": "6.00",
+        "y": "2.00",
+        "z": "6.08"
+      },
+      "nistCategory": 3,
+      "owner": null,
+      "policyName": null,
+      "priority": "info",
+      "protocol": "tls1.3",
+      "provider": null,
+      "quantumStatus": "safe",
+      "recommendation": {
+        "action": "none",
+        "alternativesRejected": {},
+        "rationale": "No migration action required for this cryptographic function; continue monitoring for full NSA CNSA 2.0 parameter compliance (ML-KEM-1024, ML-DSA-87, LMS/XMSS, AES-256-GCM, SHA-384/SHA-512).",
+        "ruleId": "QBOM-SAFE-001",
+        "sources": [
+          "NSA-CNSA2",
+          "NIST-FIPS-203",
+          "NIST-FIPS-204",
+          "NIST-FIPS-180-4"
+        ],
+        "wrapVia": null
+      },
+      "resourceType": null,
+      "shelfLifeYears": {
+        "provenance": "config_default",
+        "value": "6"
+      },
+      "status": "native",
+      "sunsetDate": null,
+      "track": "in_scope",
+      "wrapVia": "self_hosted_gateway"
+    },
+    {
+      "algorithm": "TLS-1.3",
+      "attributes": {},
+      "blockers": [],
+      "bomRef": "crypto:f4397efb1025d20f",
+      "category": "web_cloud",
+      "classification": "classified",
+      "cnsa2Approved": true,
+      "evidence": [
+        {
+          "file": "envoy/gateway.yaml",
+          "line": 1,
+          "raw": "tls_minimum_protocol_version: TLSv1_3",
+          "scanner": "envoy"
+        }
+      ],
+      "exposure": {
+        "provenance": "boundary_rule:path:envoy/**",
+        "value": "trusted"
+      },
+      "file": "envoy/gateway.yaml",
+      "fingerprint": "f4397efb1025d20fc5fd596c380384fa9453f26fbe6ee84470630afea77664b7b1cfd94ca5f2e1a471bda0cd33488f88a87dfe1fb94eb8e33cef7b0a66b26e77",
+      "function": "protocol",
+      "identityContinuity": "propagated",
+      "line": 1,
+      "locator": "envoy/gateway.yaml#static_resources.listeners[pqc_ingress].filter_chains[0].transport_socket.typed_config.tls_minimum_protocol_version",
+      "mosca": {
+        "atRisk": true,
+        "marginYears": "1.92",
+        "x": "6.00",
+        "y": "2.00",
+        "z": "6.08"
+      },
+      "nistCategory": null,
+      "owner": null,
+      "policyName": null,
+      "priority": "info",
+      "protocol": "tls1.3",
+      "provider": null,
+      "quantumStatus": "safe",
+      "recommendation": {
+        "action": "none",
+        "alternativesRejected": {},
+        "rationale": "No migration action required for this cryptographic function; continue monitoring for full NSA CNSA 2.0 parameter compliance (ML-KEM-1024, ML-DSA-87, LMS/XMSS, AES-256-GCM, SHA-384/SHA-512).",
+        "ruleId": "QBOM-SAFE-001",
+        "sources": [
+          "NSA-CNSA2",
+          "NIST-FIPS-203",
+          "NIST-FIPS-204",
+          "NIST-FIPS-180-4"
+        ],
+        "wrapVia": null
+      },
+      "resourceType": null,
+      "shelfLifeYears": {
+        "provenance": "config_default",
+        "value": "6"
+      },
+      "status": "native",
+      "sunsetDate": null,
+      "track": "in_scope",
+      "wrapVia": "self_hosted_gateway"
+    },
+    {
+      "algorithm": "SHA-384",
+      "attributes": {
+        "fragmentation": true
+      },
+      "blockers": [],
+      "bomRef": "crypto:8db503f712fc0dd9",
+      "category": "networking_vpn",
+      "classification": "classified",
+      "cnsa2Approved": true,
+      "evidence": [
+        {
+          "file": "ipsec/swanctl.conf",
+          "line": 4,
+          "raw": "proposals = aes256gcm16-sha384-ecp384",
+          "scanner": "ipsec"
+        }
+      ],
+      "exposure": {
+        "provenance": "boundary_rule:path:ipsec/**",
+        "value": "untrusted"
+      },
+      "file": "ipsec/swanctl.conf",
+      "fingerprint": "8db503f712fc0dd9f5aa65687629e6eea7b4eb1f3bfc0f55ea099baee59771edd9c0d786a67d355416ce95e608e4878978002e83e88d3d280442596b6b36fb25",
+      "function": "hash",
+      "identityContinuity": "unknown",
+      "line": 4,
+      "locator": "ipsec/swanctl.conf#conn[wan-legacy].ike_hash[sha384]",
+      "mosca": {
+        "atRisk": true,
+        "marginYears": "3.92",
+        "x": "8.00",
+        "y": "2.00",
+        "z": "6.08"
+      },
+      "nistCategory": 3,
+      "owner": "netops",
+      "policyName": null,
+      "priority": "info",
+      "protocol": "ikev2",
+      "provider": null,
+      "quantumStatus": "safe",
+      "recommendation": {
+        "action": "none",
+        "alternativesRejected": {},
+        "rationale": "No migration action required for this cryptographic function; continue monitoring for full NSA CNSA 2.0 parameter compliance (ML-KEM-1024, ML-DSA-87, LMS/XMSS, AES-256-GCM, SHA-384/SHA-512).",
+        "ruleId": "QBOM-SAFE-001",
+        "sources": [
+          "NSA-CNSA2",
+          "NIST-FIPS-203",
+          "NIST-FIPS-204",
+          "NIST-FIPS-180-4"
+        ],
+        "wrapVia": null
+      },
+      "resourceType": null,
+      "shelfLifeYears": {
+        "provenance": "owner_map:netops",
+        "value": "8"
+      },
+      "status": "native",
+      "sunsetDate": null,
+      "track": "in_scope",
+      "wrapVia": null
+    },
+    {
+      "algorithm": "P-384",
+      "attributes": {
+        "fragmentation": true,
+        "rfc9370": false
+      },
+      "blockers": [],
+      "bomRef": "crypto:45bb814020de333c",
+      "category": "networking_vpn",
+      "classification": "classified",
+      "cnsa2Approved": false,
+      "evidence": [
+        {
+          "file": "ipsec/swanctl.conf",
+          "line": 4,
+          "raw": "proposals = aes256gcm16-sha384-ecp384",
+          "scanner": "ipsec"
+        }
+      ],
+      "exposure": {
+        "provenance": "boundary_rule:path:ipsec/**",
+        "value": "untrusted"
+      },
+      "file": "ipsec/swanctl.conf",
+      "fingerprint": "45bb814020de333cac686b0eff1a004a324caeebfdeabc4b9720840fbccdd887d5095733c41ba040a137b40c5921a8c3df0355a0aa2aecc603d01c956503325f",
+      "function": "key_exchange",
+      "identityContinuity": "unknown",
+      "line": 4,
+      "locator": "ipsec/swanctl.conf#conn[wan-legacy].ike_kex[ecp384]",
+      "mosca": {
+        "atRisk": true,
+        "marginYears": "3.92",
+        "x": "8.00",
+        "y": "2.00",
+        "z": "6.08"
+      },
+      "nistCategory": null,
+      "owner": "netops",
+      "policyName": null,
+      "priority": "critical",
+      "protocol": "ikev2",
+      "provider": null,
+      "quantumStatus": "shor_broken",
+      "recommendation": {
+        "action": "gateway_wrap",
+        "alternativesRejected": {
+          "native_pqc": "Application workloads behind the VPN stay untouched while the tunnel encapsulates traffic."
+        },
+        "rationale": "Classical Diffie-Hellman/ECDH IKEv2 tunnels over WAN/inter-DC links are exposed to harvest-now-decrypt-later; upgrade peers to IKEv2 multiple key exchanges (RFC 9370) with ML-KEM-1024 and enable IKE fragmentation.",
+        "ruleId": "QBOM-IPSEC-001",
+        "sources": [
+          "NSA-CNSA2",
+          "IETF-RFC-9370",
+          "NSA-PP-26-4956"
+        ],
+        "wrapVia": "ipsec_tunnel"
+      },
+      "resourceType": null,
+      "shelfLifeYears": {
+        "provenance": "owner_map:netops",
+        "value": "8"
+      },
+      "status": "open",
+      "sunsetDate": "2030-12-31",
+      "track": "in_scope",
+      "wrapVia": "ipsec_tunnel"
+    },
+    {
+      "algorithm": "SHA-384",
+      "attributes": {
+        "fragmentation": true
+      },
+      "blockers": [],
+      "bomRef": "crypto:014430ab624cb57a",
+      "category": "networking_vpn",
+      "classification": "classified",
+      "cnsa2Approved": true,
+      "evidence": [
+        {
+          "file": "ipsec/swanctl.conf",
+          "line": 9,
+          "raw": "proposals = aes256gcm16-sha384-ecp384-ke1_mlkem1024",
+          "scanner": "ipsec"
+        }
+      ],
+      "exposure": {
+        "provenance": "boundary_rule:path:ipsec/**",
+        "value": "untrusted"
+      },
+      "file": "ipsec/swanctl.conf",
+      "fingerprint": "014430ab624cb57ae6b2d4e97836c2bd7e0ef21b6b0ee69662fb5030b5496ab729a697230dd1d991035e73becd54c9a1ada0d1ab5b7cf136ad5f9e767caf5133",
+      "function": "hash",
+      "identityContinuity": "unknown",
+      "line": 9,
+      "locator": "ipsec/swanctl.conf#conn[wan-pqc].ike_hash[sha384]",
+      "mosca": {
+        "atRisk": true,
+        "marginYears": "3.92",
+        "x": "8.00",
+        "y": "2.00",
+        "z": "6.08"
+      },
+      "nistCategory": 3,
+      "owner": "netops",
+      "policyName": null,
+      "priority": "info",
+      "protocol": "ikev2",
+      "provider": null,
+      "quantumStatus": "safe",
+      "recommendation": {
+        "action": "none",
+        "alternativesRejected": {},
+        "rationale": "No migration action required for this cryptographic function; continue monitoring for full NSA CNSA 2.0 parameter compliance (ML-KEM-1024, ML-DSA-87, LMS/XMSS, AES-256-GCM, SHA-384/SHA-512).",
+        "ruleId": "QBOM-SAFE-001",
+        "sources": [
+          "NSA-CNSA2",
+          "NIST-FIPS-203",
+          "NIST-FIPS-204",
+          "NIST-FIPS-180-4"
+        ],
+        "wrapVia": null
+      },
+      "resourceType": null,
+      "shelfLifeYears": {
+        "provenance": "owner_map:netops",
+        "value": "8"
+      },
+      "status": "native",
+      "sunsetDate": null,
+      "track": "in_scope",
+      "wrapVia": null
+    },
+    {
+      "algorithm": "SecP384r1MLKEM1024",
+      "attributes": {
+        "fragmentation": true,
+        "rfc9370": true
+      },
+      "blockers": [],
+      "bomRef": "crypto:f6aad7be0d4b774f",
+      "category": "networking_vpn",
+      "classification": "classified",
+      "cnsa2Approved": true,
+      "evidence": [
+        {
+          "file": "ipsec/swanctl.conf",
+          "line": 9,
+          "raw": "proposals = aes256gcm16-sha384-ecp384-ke1_mlkem1024",
+          "scanner": "ipsec"
+        }
+      ],
+      "exposure": {
+        "provenance": "boundary_rule:path:ipsec/**",
+        "value": "untrusted"
+      },
+      "file": "ipsec/swanctl.conf",
+      "fingerprint": "f6aad7be0d4b774f803e420d93f0ff7ddcfdb108eb7c37935ed331fd716a606582a0bcdd3bde0e2dbe98abd3ad0f380a6b8e51946f057b0092d16b623deb0a42",
+      "function": "key_exchange",
+      "identityContinuity": "unknown",
+      "line": 9,
+      "locator": "ipsec/swanctl.conf#conn[wan-pqc].ike_kex[ecp384-ke1_mlkem1024]",
+      "mosca": {
+        "atRisk": true,
+        "marginYears": "3.92",
+        "x": "8.00",
+        "y": "2.00",
+        "z": "6.08"
+      },
+      "nistCategory": 5,
+      "owner": "netops",
+      "policyName": null,
+      "priority": "info",
+      "protocol": "ikev2",
+      "provider": null,
+      "quantumStatus": "safe",
+      "recommendation": {
+        "action": "none",
+        "alternativesRejected": {},
+        "rationale": "No migration action required for this cryptographic function; continue monitoring for full NSA CNSA 2.0 parameter compliance (ML-KEM-1024, ML-DSA-87, LMS/XMSS, AES-256-GCM, SHA-384/SHA-512).",
+        "ruleId": "QBOM-SAFE-001",
+        "sources": [
+          "NSA-CNSA2",
+          "NIST-FIPS-203",
+          "NIST-FIPS-204",
+          "NIST-FIPS-180-4"
+        ],
+        "wrapVia": null
+      },
+      "resourceType": null,
+      "shelfLifeYears": {
+        "provenance": "owner_map:netops",
+        "value": "8"
+      },
+      "status": "native",
+      "sunsetDate": null,
+      "track": "in_scope",
+      "wrapVia": "ipsec_tunnel"
+    },
+    {
+      "algorithm": "ECDHE",
+      "attributes": {
+        "component_image": "nginx:1.25-bookworm"
+      },
+      "blockers": [],
+      "bomRef": "crypto:424d6062690ebe72",
+      "category": "web_cloud",
+      "classification": "unclassified",
+      "cnsa2Approved": false,
+      "evidence": [
+        {
+          "file": "k8s/ingress.yaml",
+          "line": 1,
+          "raw": "Deployment payments/legacy-proxy image=nginx:1.25-bookworm",
+          "scanner": "kubernetes"
+        }
+      ],
+      "exposure": {
+        "provenance": "unresolved",
+        "value": "unknown"
+      },
+      "file": "k8s/ingress.yaml",
+      "fingerprint": "424d6062690ebe72c2be2c842a6555ce087181ff41cbd90eafa08fdd2c35dac4853d18e4cc530595b09137952d67f45460bf692ebd8f6a22cd007c3a56590b76",
+      "function": "key_exchange",
+      "identityContinuity": "unknown",
+      "line": 1,
+      "locator": "k8s/ingress.yaml#Deployment/payments/legacy-proxy.container[proxy].image",
+      "mosca": {
+        "atRisk": true,
+        "marginYears": "5.92",
+        "x": "10.00",
+        "y": "2.00",
+        "z": "6.08"
+      },
+      "nistCategory": null,
+      "owner": "payments",
+      "policyName": null,
+      "priority": "high",
+      "protocol": "tls1.2",
+      "provider": null,
+      "quantumStatus": "shor_broken",
+      "recommendation": null,
+      "resourceType": null,
+      "shelfLifeYears": {
+        "provenance": "owner_map:payments",
+        "value": "10"
+      },
+      "status": "open",
+      "sunsetDate": "2033-12-31",
+      "track": "in_scope",
+      "wrapVia": "self_hosted_gateway"
+    },
+    {
+      "algorithm": "P-256",
+      "attributes": {},
+      "blockers": [],
+      "bomRef": "crypto:67ce5d021561184e",
+      "category": "web_cloud",
+      "classification": "classified",
+      "cnsa2Approved": false,
+      "evidence": [
+        {
+          "file": "k8s/ingress.yaml",
+          "line": 1,
+          "raw": "Ingress payments/checkout-ingress ssl-ecdh-curve=X25519:P-256",
+          "scanner": "kubernetes"
+        }
+      ],
+      "exposure": {
+        "provenance": "asset_fact:k8s_ingress_tls",
+        "value": "untrusted"
+      },
+      "file": "k8s/ingress.yaml",
+      "fingerprint": "67ce5d021561184e5a0ceff3b91cec7f2f4fccc75b762094aa5ac7352541f1273c9f58a7ec7a7b627d940bf784374d552919122e36cbf68b9f682afa2619cef9",
+      "function": "key_exchange",
+      "identityContinuity": "unknown",
+      "line": 1,
+      "locator": "k8s/ingress.yaml#Ingress/payments/checkout-ingress.ssl-ecdh-curve[P-256]",
+      "mosca": {
+        "atRisk": true,
+        "marginYears": "5.92",
+        "x": "10.00",
+        "y": "2.00",
+        "z": "6.08"
+      },
+      "nistCategory": null,
+      "owner": "payments",
+      "policyName": null,
+      "priority": "critical",
+      "protocol": "tls1.3",
+      "provider": null,
+      "quantumStatus": "shor_broken",
+      "recommendation": {
+        "action": "gateway_wrap",
+        "alternativesRejected": {
+          "library_upgrade": "Appropriate once the boundary is protected or for shorter shelf-life data.",
+          "native_pqc": "Higher coordination cost across legacy runtimes; schedule native PQC migration before the gateway sunset date."
+        },
+        "rationale": "Long-lived data crossing an untrusted boundary is immediately vulnerable to harvest-now-decrypt-later; terminate hybrid ML-KEM at an encapsulation gateway while keeping internal services stable.",
+        "ruleId": "QBOM-TLS-001",
+        "sources": [
+          "NSA-PP-26-4956",
+          "NSA-CNSA2",
+          "NIST-IR-8547"
+        ],
+        "wrapVia": "self_hosted_gateway"
+      },
+      "resourceType": null,
+      "shelfLifeYears": {
+        "provenance": "owner_map:payments",
+        "value": "10"
+      },
+      "status": "open",
+      "sunsetDate": "2033-12-31",
+      "track": "in_scope",
+      "wrapVia": "self_hosted_gateway"
+    },
+    {
+      "algorithm": "X25519",
+      "attributes": {},
+      "blockers": [],
+      "bomRef": "crypto:f81148eac0cc639d",
+      "category": "web_cloud",
+      "classification": "classified",
+      "cnsa2Approved": false,
+      "evidence": [
+        {
+          "file": "k8s/ingress.yaml",
+          "line": 1,
+          "raw": "Ingress payments/checkout-ingress ssl-ecdh-curve=X25519:P-256",
+          "scanner": "kubernetes"
+        }
+      ],
+      "exposure": {
+        "provenance": "asset_fact:k8s_ingress_tls",
+        "value": "untrusted"
+      },
+      "file": "k8s/ingress.yaml",
+      "fingerprint": "f81148eac0cc639d972323eb9a08f58a5c06de1a91621d2da261f8a047883f02d80c1ebbde09c2dd90d53a655b9651f26837c4966956b3e928e9f048f7403b22",
+      "function": "key_exchange",
+      "identityContinuity": "unknown",
+      "line": 1,
+      "locator": "k8s/ingress.yaml#Ingress/payments/checkout-ingress.ssl-ecdh-curve[X25519]",
+      "mosca": {
+        "atRisk": true,
+        "marginYears": "5.92",
+        "x": "10.00",
+        "y": "2.00",
+        "z": "6.08"
+      },
+      "nistCategory": null,
+      "owner": "payments",
+      "policyName": null,
+      "priority": "critical",
+      "protocol": "tls1.3",
+      "provider": null,
+      "quantumStatus": "shor_broken",
+      "recommendation": {
+        "action": "gateway_wrap",
+        "alternativesRejected": {
+          "library_upgrade": "Appropriate once the boundary is protected or for shorter shelf-life data.",
+          "native_pqc": "Higher coordination cost across legacy runtimes; schedule native PQC migration before the gateway sunset date."
+        },
+        "rationale": "Long-lived data crossing an untrusted boundary is immediately vulnerable to harvest-now-decrypt-later; terminate hybrid ML-KEM at an encapsulation gateway while keeping internal services stable.",
+        "ruleId": "QBOM-TLS-001",
+        "sources": [
+          "NSA-PP-26-4956",
+          "NSA-CNSA2",
+          "NIST-IR-8547"
+        ],
+        "wrapVia": "self_hosted_gateway"
+      },
+      "resourceType": null,
+      "shelfLifeYears": {
+        "provenance": "owner_map:payments",
+        "value": "10"
+      },
+      "status": "open",
+      "sunsetDate": "2033-12-31",
+      "track": "in_scope",
+      "wrapVia": "self_hosted_gateway"
+    },
+    {
+      "algorithm": "TLS-1.2",
+      "attributes": {},
+      "blockers": [],
+      "bomRef": "crypto:6f5596a8e3121f47",
+      "category": "web_cloud",
+      "classification": "classified",
+      "cnsa2Approved": false,
+      "evidence": [
+        {
+          "file": "k8s/ingress.yaml",
+          "line": 1,
+          "raw": "Ingress payments/checkout-ingress ssl-protocols=TLSv1.2 TLSv1.3",
+          "scanner": "kubernetes"
+        }
+      ],
+      "exposure": {
+        "provenance": "asset_fact:k8s_ingress_tls",
+        "value": "untrusted"
+      },
+      "file": "k8s/ingress.yaml",
+      "fingerprint": "6f5596a8e3121f4775ab10e9a2846fb3c75f4ddfce8118e226667f3d43e949d97ba48640436edafff785a62e34128f1c7af6163c3a7c13efff8123debb025474",
+      "function": "protocol",
+      "identityContinuity": "unknown",
+      "line": 1,
+      "locator": "k8s/ingress.yaml#Ingress/payments/checkout-ingress.ssl-protocols[TLSv1.2]",
+      "mosca": {
+        "atRisk": true,
+        "marginYears": "5.92",
+        "x": "10.00",
+        "y": "2.00",
+        "z": "6.08"
+      },
+      "nistCategory": null,
+      "owner": "payments",
+      "policyName": null,
+      "priority": "critical",
+      "protocol": "tls1.2",
+      "provider": null,
+      "quantumStatus": "shor_broken",
+      "recommendation": {
+        "action": "gateway_wrap",
+        "alternativesRejected": {
+          "library_upgrade": "Disable TLS <= 1.2 directly on the origin if the runtime already supports TLS 1.3 and PQC groups."
+        },
+        "rationale": "TLS 1.2 and earlier cannot negotiate standard ML-KEM hybrid key exchange and allow downgrade attacks; terminate TLS 1.3 with PQC at the boundary.",
+        "ruleId": "QBOM-TLS-004",
+        "sources": [
+          "NSA-PP-26-4956",
+          "NIST-IR-8547",
+          "CISA-PQC-ROADMAP"
+        ],
+        "wrapVia": "self_hosted_gateway"
+      },
+      "resourceType": null,
+      "shelfLifeYears": {
+        "provenance": "owner_map:payments",
+        "value": "10"
+      },
+      "status": "open",
+      "sunsetDate": "2033-12-31",
+      "track": "in_scope",
+      "wrapVia": "self_hosted_gateway"
+    },
+    {
+      "algorithm": "TLS-1.3",
+      "attributes": {},
+      "blockers": [],
+      "bomRef": "crypto:cb0bf8493ee1d641",
+      "category": "web_cloud",
+      "classification": "classified",
+      "cnsa2Approved": true,
+      "evidence": [
+        {
+          "file": "k8s/ingress.yaml",
+          "line": 1,
+          "raw": "Ingress payments/checkout-ingress ssl-protocols=TLSv1.2 TLSv1.3",
+          "scanner": "kubernetes"
+        }
+      ],
+      "exposure": {
+        "provenance": "asset_fact:k8s_ingress_tls",
+        "value": "untrusted"
+      },
+      "file": "k8s/ingress.yaml",
+      "fingerprint": "cb0bf8493ee1d641ec2d279242db4fbbaea9fed2c4358d8633ac3070599686a80a9b731b0deea712840ee7a2f56c2074fa96c1199a15653825cb6fb5abd49a8c",
+      "function": "protocol",
+      "identityContinuity": "unknown",
+      "line": 1,
+      "locator": "k8s/ingress.yaml#Ingress/payments/checkout-ingress.ssl-protocols[TLSv1.3]",
+      "mosca": {
+        "atRisk": true,
+        "marginYears": "5.92",
+        "x": "10.00",
+        "y": "2.00",
+        "z": "6.08"
+      },
+      "nistCategory": null,
+      "owner": "payments",
+      "policyName": null,
+      "priority": "info",
+      "protocol": "tls1.3",
+      "provider": null,
+      "quantumStatus": "safe",
+      "recommendation": {
+        "action": "none",
+        "alternativesRejected": {},
+        "rationale": "No migration action required for this cryptographic function; continue monitoring for full NSA CNSA 2.0 parameter compliance (ML-KEM-1024, ML-DSA-87, LMS/XMSS, AES-256-GCM, SHA-384/SHA-512).",
+        "ruleId": "QBOM-SAFE-001",
+        "sources": [
+          "NSA-CNSA2",
+          "NIST-FIPS-203",
+          "NIST-FIPS-204",
+          "NIST-FIPS-180-4"
+        ],
+        "wrapVia": null
+      },
+      "resourceType": null,
+      "shelfLifeYears": {
+        "provenance": "owner_map:payments",
+        "value": "10"
+      },
+      "status": "native",
+      "sunsetDate": null,
+      "track": "in_scope",
+      "wrapVia": "self_hosted_gateway"
+    },
+    {
+      "algorithm": "X25519",
+      "attributes": {},
+      "blockers": [],
+      "bomRef": "crypto:7d4b7b4be375f575",
+      "category": "web_cloud",
+      "classification": "classified",
+      "cnsa2Approved": false,
+      "evidence": [
+        {
+          "file": "nginx/edge.conf",
+          "line": 8,
+          "raw": "ssl_ecdh_curve X25519:prime256v1;",
+          "scanner": "nginx"
+        }
+      ],
+      "exposure": {
+        "provenance": "boundary_rule:path:nginx/**",
+        "value": "untrusted"
+      },
+      "file": "nginx/edge.conf",
+      "fingerprint": "7d4b7b4be375f575e3ef15673ebf69c6310c43d2dcc919292e3b34d617130e8f89961540bce0b33748d35bc957ebd36b25e105f95f681135782206befbb36506",
+      "function": "key_exchange",
+      "identityContinuity": "unknown",
+      "line": 8,
+      "locator": "nginx/edge.conf#server[payments.example.com].ssl_ecdh_curve[X25519]",
+      "mosca": {
+        "atRisk": true,
+        "marginYears": "5.92",
+        "x": "10.00",
+        "y": "2.00",
+        "z": "6.08"
+      },
+      "nistCategory": null,
+      "owner": "payments",
+      "policyName": null,
+      "priority": "critical",
+      "protocol": "tls1.3",
+      "provider": null,
+      "quantumStatus": "shor_broken",
+      "recommendation": {
+        "action": "gateway_wrap",
+        "alternativesRejected": {
+          "library_upgrade": "Appropriate once the boundary is protected or for shorter shelf-life data.",
+          "native_pqc": "Higher coordination cost across legacy runtimes; schedule native PQC migration before the gateway sunset date."
+        },
+        "rationale": "Long-lived data crossing an untrusted boundary is immediately vulnerable to harvest-now-decrypt-later; terminate hybrid ML-KEM at an encapsulation gateway while keeping internal services stable.",
+        "ruleId": "QBOM-TLS-001",
+        "sources": [
+          "NSA-PP-26-4956",
+          "NSA-CNSA2",
+          "NIST-IR-8547"
+        ],
+        "wrapVia": "self_hosted_gateway"
+      },
+      "resourceType": null,
+      "shelfLifeYears": {
+        "provenance": "owner_map:payments",
+        "value": "10"
+      },
+      "status": "open",
+      "sunsetDate": "2033-12-31",
+      "track": "in_scope",
+      "wrapVia": "self_hosted_gateway"
+    },
+    {
+      "algorithm": "P-256",
+      "attributes": {},
+      "blockers": [],
+      "bomRef": "crypto:1e80157b59ab5553",
+      "category": "web_cloud",
+      "classification": "classified",
+      "cnsa2Approved": false,
+      "evidence": [
+        {
+          "file": "nginx/edge.conf",
+          "line": 8,
+          "raw": "ssl_ecdh_curve X25519:prime256v1;",
+          "scanner": "nginx"
+        }
+      ],
+      "exposure": {
+        "provenance": "boundary_rule:path:nginx/**",
+        "value": "untrusted"
+      },
+      "file": "nginx/edge.conf",
+      "fingerprint": "1e80157b59ab5553888fdea758a4ffd31f9c1a4ca46ae39be1d7d7869bfa17ba472a5e56582c60c89ef35a06b7d382021c813c9a874c6d32b2ebb4fbc1ae3dde",
+      "function": "key_exchange",
+      "identityContinuity": "unknown",
+      "line": 8,
+      "locator": "nginx/edge.conf#server[payments.example.com].ssl_ecdh_curve[prime256v1]",
+      "mosca": {
+        "atRisk": true,
+        "marginYears": "5.92",
+        "x": "10.00",
+        "y": "2.00",
+        "z": "6.08"
+      },
+      "nistCategory": null,
+      "owner": "payments",
+      "policyName": null,
+      "priority": "critical",
+      "protocol": "tls1.3",
+      "provider": null,
+      "quantumStatus": "shor_broken",
+      "recommendation": {
+        "action": "gateway_wrap",
+        "alternativesRejected": {
+          "library_upgrade": "Appropriate once the boundary is protected or for shorter shelf-life data.",
+          "native_pqc": "Higher coordination cost across legacy runtimes; schedule native PQC migration before the gateway sunset date."
+        },
+        "rationale": "Long-lived data crossing an untrusted boundary is immediately vulnerable to harvest-now-decrypt-later; terminate hybrid ML-KEM at an encapsulation gateway while keeping internal services stable.",
+        "ruleId": "QBOM-TLS-001",
+        "sources": [
+          "NSA-PP-26-4956",
+          "NSA-CNSA2",
+          "NIST-IR-8547"
+        ],
+        "wrapVia": "self_hosted_gateway"
+      },
+      "resourceType": null,
+      "shelfLifeYears": {
+        "provenance": "owner_map:payments",
+        "value": "10"
+      },
+      "status": "open",
+      "sunsetDate": "2033-12-31",
+      "track": "in_scope",
+      "wrapVia": "self_hosted_gateway"
+    },
+    {
+      "algorithm": "TLS-1.2",
+      "attributes": {},
+      "blockers": [],
+      "bomRef": "crypto:90fe2bb9e4dc2a6e",
+      "category": "web_cloud",
+      "classification": "classified",
+      "cnsa2Approved": false,
+      "evidence": [
+        {
+          "file": "nginx/edge.conf",
+          "line": 7,
+          "raw": "ssl_protocols TLSv1.2 TLSv1.3;",
+          "scanner": "nginx"
+        }
+      ],
+      "exposure": {
+        "provenance": "boundary_rule:path:nginx/**",
+        "value": "untrusted"
+      },
+      "file": "nginx/edge.conf",
+      "fingerprint": "90fe2bb9e4dc2a6e2c48549cb0105eb225f20dd752ee755147980ce9cdb2770c8250ef20f261c32b5de9a50b7cef950f2f364922961530d26d1c50d0bad81a24",
+      "function": "protocol",
+      "identityContinuity": "unknown",
+      "line": 7,
+      "locator": "nginx/edge.conf#server[payments.example.com].ssl_protocols[TLSv1.2]",
+      "mosca": {
+        "atRisk": true,
+        "marginYears": "5.92",
+        "x": "10.00",
+        "y": "2.00",
+        "z": "6.08"
+      },
+      "nistCategory": null,
+      "owner": "payments",
+      "policyName": null,
+      "priority": "critical",
+      "protocol": "tls1.2",
+      "provider": null,
+      "quantumStatus": "shor_broken",
+      "recommendation": {
+        "action": "gateway_wrap",
+        "alternativesRejected": {
+          "library_upgrade": "Disable TLS <= 1.2 directly on the origin if the runtime already supports TLS 1.3 and PQC groups."
+        },
+        "rationale": "TLS 1.2 and earlier cannot negotiate standard ML-KEM hybrid key exchange and allow downgrade attacks; terminate TLS 1.3 with PQC at the boundary.",
+        "ruleId": "QBOM-TLS-004",
+        "sources": [
+          "NSA-PP-26-4956",
+          "NIST-IR-8547",
+          "CISA-PQC-ROADMAP"
+        ],
+        "wrapVia": "self_hosted_gateway"
+      },
+      "resourceType": null,
+      "shelfLifeYears": {
+        "provenance": "owner_map:payments",
+        "value": "10"
+      },
+      "status": "open",
+      "sunsetDate": "2033-12-31",
+      "track": "in_scope",
+      "wrapVia": "self_hosted_gateway"
+    },
+    {
+      "algorithm": "TLS-1.3",
+      "attributes": {},
+      "blockers": [],
+      "bomRef": "crypto:4a06899736bef320",
+      "category": "web_cloud",
+      "classification": "classified",
+      "cnsa2Approved": true,
+      "evidence": [
+        {
+          "file": "nginx/edge.conf",
+          "line": 7,
+          "raw": "ssl_protocols TLSv1.2 TLSv1.3;",
+          "scanner": "nginx"
+        }
+      ],
+      "exposure": {
+        "provenance": "boundary_rule:path:nginx/**",
+        "value": "untrusted"
+      },
+      "file": "nginx/edge.conf",
+      "fingerprint": "4a06899736bef32052a2e0e59a5b9e3cd0dde2f67efa34579f6012b99058eb720a451899d0fe527ce02df3b9560f53942a887dcb6bace6f25c99b9808d545987",
+      "function": "protocol",
+      "identityContinuity": "unknown",
+      "line": 7,
+      "locator": "nginx/edge.conf#server[payments.example.com].ssl_protocols[TLSv1.3]",
+      "mosca": {
+        "atRisk": true,
+        "marginYears": "5.92",
+        "x": "10.00",
+        "y": "2.00",
+        "z": "6.08"
+      },
+      "nistCategory": null,
+      "owner": "payments",
+      "policyName": null,
+      "priority": "info",
+      "protocol": "tls1.3",
+      "provider": null,
+      "quantumStatus": "safe",
+      "recommendation": {
+        "action": "none",
+        "alternativesRejected": {},
+        "rationale": "No migration action required for this cryptographic function; continue monitoring for full NSA CNSA 2.0 parameter compliance (ML-KEM-1024, ML-DSA-87, LMS/XMSS, AES-256-GCM, SHA-384/SHA-512).",
+        "ruleId": "QBOM-SAFE-001",
+        "sources": [
+          "NSA-CNSA2",
+          "NIST-FIPS-203",
+          "NIST-FIPS-204",
+          "NIST-FIPS-180-4"
+        ],
+        "wrapVia": null
+      },
+      "resourceType": null,
+      "shelfLifeYears": {
+        "provenance": "owner_map:payments",
+        "value": "10"
+      },
+      "status": "native",
+      "sunsetDate": null,
+      "track": "in_scope",
+      "wrapVia": "self_hosted_gateway"
+    },
+    {
+      "algorithm": "X25519MLKEM768",
+      "attributes": {
+        "cnsa2_compliant": false,
+        "policy_omitted": true,
+        "pqc_supported": true,
+        "tls_policy_attr": "viewer_certificate.minimum_protocol_version"
+      },
+      "blockers": [],
+      "bomRef": "crypto:a2d9b1d0d37696b5",
+      "category": "web_cloud",
+      "classification": "classified",
+      "cnsa2Approved": false,
+      "evidence": [
+        {
+          "file": "terraform/edge.tf",
+          "line": 1,
+          "raw": "aws_cloudfront_distribution.portal viewer_certificate.minimum_protocol_version=CloudFront-Viewer-Default-PQ (provider default)",
+          "scanner": "terraform"
+        }
+      ],
+      "exposure": {
+        "provenance": "asset_fact:aws:aws_cloudfront_distribution",
+        "value": "untrusted"
+      },
+      "file": "terraform/edge.tf",
+      "fingerprint": "a2d9b1d0d37696b5edcf689a1796e6d7e92e9795effc6cc517d829103a96607b96a5bad99e4efd5088061941da6ed096b1bc525e815728d217dd9681e0494baf",
+      "function": "key_exchange",
+      "identityContinuity": "unknown",
+      "line": 1,
+      "locator": "terraform/edge.tf#aws_cloudfront_distribution.portal.kex[X25519MLKEM768]",
+      "mosca": {
+        "atRisk": true,
+        "marginYears": "5.92",
+        "x": "10.00",
+        "y": "2.00",
+        "z": "6.08"
+      },
+      "nistCategory": 3,
+      "owner": "payments",
+      "policyName": "CloudFront-Viewer-Default-PQ",
+      "priority": "info",
+      "protocol": "tls1.3",
+      "provider": "aws",
+      "quantumStatus": "safe",
+      "recommendation": {
+        "action": "none",
+        "alternativesRejected": {},
+        "rationale": "No migration action required for this cryptographic function; continue monitoring for full NSA CNSA 2.0 parameter compliance (ML-KEM-1024, ML-DSA-87, LMS/XMSS, AES-256-GCM, SHA-384/SHA-512).",
+        "ruleId": "QBOM-SAFE-001",
+        "sources": [
+          "NSA-CNSA2",
+          "NIST-FIPS-203",
+          "NIST-FIPS-204",
+          "NIST-FIPS-180-4"
+        ],
+        "wrapVia": null
+      },
+      "resourceType": "aws_cloudfront_distribution",
+      "shelfLifeYears": {
+        "provenance": "owner_map:payments",
+        "value": "10"
+      },
+      "status": "native",
+      "sunsetDate": null,
+      "track": "in_scope",
+      "wrapVia": "managed_edge_policy"
+    },
+    {
+      "algorithm": "TLS-1.2",
+      "attributes": {
+        "cnsa2_compliant": false,
+        "policy_omitted": true,
+        "pqc_supported": true,
+        "tls_policy_attr": "viewer_certificate.minimum_protocol_version"
+      },
+      "blockers": [],
+      "bomRef": "crypto:b5aa20a688dbcc82",
+      "category": "web_cloud",
+      "classification": "classified",
+      "cnsa2Approved": false,
+      "evidence": [
+        {
+          "file": "terraform/edge.tf",
+          "line": 1,
+          "raw": "aws_cloudfront_distribution.portal viewer_certificate.minimum_protocol_version=CloudFront-Viewer-Default-PQ (provider default)",
+          "scanner": "terraform"
+        }
+      ],
+      "exposure": {
+        "provenance": "asset_fact:aws:aws_cloudfront_distribution",
+        "value": "untrusted"
+      },
+      "file": "terraform/edge.tf",
+      "fingerprint": "b5aa20a688dbcc82785acd3ea5858ecb55793e13639c0205a7e1f4df0c90d9c90ba90b5fcd105ebfcbc0531ccdcce429c881e54d2e6a6329dc56de34798a74a1",
+      "function": "protocol",
+      "identityContinuity": "unknown",
+      "line": 1,
+      "locator": "terraform/edge.tf#aws_cloudfront_distribution.portal.min_protocol[tls1.2]",
+      "mosca": {
+        "atRisk": true,
+        "marginYears": "5.92",
+        "x": "10.00",
+        "y": "2.00",
+        "z": "6.08"
+      },
+      "nistCategory": null,
+      "owner": "payments",
+      "policyName": "CloudFront-Viewer-Default-PQ",
+      "priority": "critical",
+      "protocol": "tls1.2",
+      "provider": "aws",
+      "quantumStatus": "shor_broken",
+      "recommendation": {
+        "action": "gateway_wrap",
+        "alternativesRejected": {
+          "library_upgrade": "Disable TLS <= 1.2 directly on the origin if the runtime already supports TLS 1.3 and PQC groups."
+        },
+        "rationale": "TLS 1.2 and earlier cannot negotiate standard ML-KEM hybrid key exchange and allow downgrade attacks; terminate TLS 1.3 with PQC at the boundary.",
+        "ruleId": "QBOM-TLS-004",
+        "sources": [
+          "NSA-PP-26-4956",
+          "NIST-IR-8547",
+          "CISA-PQC-ROADMAP"
+        ],
+        "wrapVia": "managed_edge_policy"
+      },
+      "resourceType": "aws_cloudfront_distribution",
+      "shelfLifeYears": {
+        "provenance": "owner_map:payments",
+        "value": "10"
+      },
+      "status": "open",
+      "sunsetDate": "2033-12-31",
+      "track": "in_scope",
+      "wrapVia": "managed_edge_policy"
+    },
+    {
+      "algorithm": "P-256",
+      "attributes": {
+        "leg": "edge_to_origin",
+        "origin_id": "onprem-origin"
+      },
+      "blockers": [],
+      "bomRef": "crypto:2a9121a46b10e4ee",
+      "category": "web_cloud",
+      "classification": "classified",
+      "cnsa2Approved": false,
+      "evidence": [
+        {
+          "file": "terraform/edge.tf",
+          "line": 1,
+          "raw": "aws_cloudfront_distribution.portal origin[onprem-origin] edge->origin leg",
+          "scanner": "terraform"
+        }
+      ],
+      "exposure": {
+        "provenance": "asset_fact:aws:aws_cloudfront_distribution.origin_leg",
+        "value": "untrusted"
+      },
+      "file": "terraform/edge.tf",
+      "fingerprint": "2a9121a46b10e4ee75052020a61adba2153c90d3df8f6d67091cc4ae5e8cf02fc5ff123776f910834cb264745531fd5dd7a401798acedb8c74e99ae7319212ce",
+      "function": "key_exchange",
+      "identityContinuity": "unknown",
+      "line": 1,
+      "locator": "terraform/edge.tf#aws_cloudfront_distribution.portal.origin[onprem-origin].kex[P-256]",
+      "mosca": {
+        "atRisk": true,
+        "marginYears": "5.92",
+        "x": "10.00",
+        "y": "2.00",
+        "z": "6.08"
+      },
+      "nistCategory": null,
+      "owner": "payments",
+      "policyName": "Origin-TLS-1.2-Classical",
+      "priority": "critical",
+      "protocol": "tls1.2",
+      "provider": "aws",
+      "quantumStatus": "shor_broken",
+      "recommendation": {
+        "action": "gateway_wrap",
+        "alternativesRejected": {
+          "library_upgrade": "Appropriate once the boundary is protected or for shorter shelf-life data.",
+          "native_pqc": "Higher coordination cost across legacy runtimes; schedule native PQC migration before the gateway sunset date."
+        },
+        "rationale": "Long-lived data crossing an untrusted boundary is immediately vulnerable to harvest-now-decrypt-later; terminate hybrid ML-KEM at an encapsulation gateway while keeping internal services stable.",
+        "ruleId": "QBOM-TLS-001",
+        "sources": [
+          "NSA-PP-26-4956",
+          "NSA-CNSA2",
+          "NIST-IR-8547"
+        ],
+        "wrapVia": "self_hosted_gateway"
+      },
+      "resourceType": "aws_cloudfront_distribution.origin",
+      "shelfLifeYears": {
+        "provenance": "owner_map:payments",
+        "value": "10"
+      },
+      "status": "open",
+      "sunsetDate": "2033-12-31",
+      "track": "in_scope",
+      "wrapVia": "self_hosted_gateway"
+    },
+    {
+      "algorithm": "X25519",
+      "attributes": {
+        "leg": "edge_to_origin",
+        "origin_id": "onprem-origin"
+      },
+      "blockers": [],
+      "bomRef": "crypto:a0ce4387785ce981",
+      "category": "web_cloud",
+      "classification": "classified",
+      "cnsa2Approved": false,
+      "evidence": [
+        {
+          "file": "terraform/edge.tf",
+          "line": 1,
+          "raw": "aws_cloudfront_distribution.portal origin[onprem-origin] edge->origin leg",
+          "scanner": "terraform"
+        }
+      ],
+      "exposure": {
+        "provenance": "asset_fact:aws:aws_cloudfront_distribution.origin_leg",
+        "value": "untrusted"
+      },
+      "file": "terraform/edge.tf",
+      "fingerprint": "a0ce4387785ce9816bc48524502141185b9eea654b1bd731a9d895ed433c4bcc37aec3ea60ea3d8f816e71e8d3ce056eb2377eeab6539932295f0983f6b18dc9",
+      "function": "key_exchange",
+      "identityContinuity": "unknown",
+      "line": 1,
+      "locator": "terraform/edge.tf#aws_cloudfront_distribution.portal.origin[onprem-origin].kex[X25519]",
+      "mosca": {
+        "atRisk": true,
+        "marginYears": "5.92",
+        "x": "10.00",
+        "y": "2.00",
+        "z": "6.08"
+      },
+      "nistCategory": null,
+      "owner": "payments",
+      "policyName": "Origin-TLS-1.2-Classical",
+      "priority": "critical",
+      "protocol": "tls1.2",
+      "provider": "aws",
+      "quantumStatus": "shor_broken",
+      "recommendation": {
+        "action": "gateway_wrap",
+        "alternativesRejected": {
+          "library_upgrade": "Appropriate once the boundary is protected or for shorter shelf-life data.",
+          "native_pqc": "Higher coordination cost across legacy runtimes; schedule native PQC migration before the gateway sunset date."
+        },
+        "rationale": "Long-lived data crossing an untrusted boundary is immediately vulnerable to harvest-now-decrypt-later; terminate hybrid ML-KEM at an encapsulation gateway while keeping internal services stable.",
+        "ruleId": "QBOM-TLS-001",
+        "sources": [
+          "NSA-PP-26-4956",
+          "NSA-CNSA2",
+          "NIST-IR-8547"
+        ],
+        "wrapVia": "self_hosted_gateway"
+      },
+      "resourceType": "aws_cloudfront_distribution.origin",
+      "shelfLifeYears": {
+        "provenance": "owner_map:payments",
+        "value": "10"
+      },
+      "status": "open",
+      "sunsetDate": "2033-12-31",
+      "track": "in_scope",
+      "wrapVia": "self_hosted_gateway"
+    },
+    {
+      "algorithm": "P-256",
+      "attributes": {
+        "cnsa2_compliant": false,
+        "policy_omitted": true,
+        "pqc_supported": false,
+        "tls_policy_attr": "ssl_policy"
+      },
+      "blockers": [],
+      "bomRef": "crypto:73fb15940fb00623",
+      "category": "web_cloud",
+      "classification": "classified",
+      "cnsa2Approved": false,
+      "evidence": [
+        {
+          "file": "terraform/edge.tf",
+          "line": 1,
+          "raw": "aws_lb_listener.payments_https ssl_policy=ELBSecurityPolicy-2016-08 (provider default)",
+          "scanner": "terraform"
+        }
+      ],
+      "exposure": {
+        "provenance": "asset_fact:aws:aws_lb_listener",
+        "value": "untrusted"
+      },
+      "file": "terraform/edge.tf",
+      "fingerprint": "73fb15940fb006239c5afbb21bc5b342520ab3436a0e00396fc263bfcac77914dc900d71b298eb0ef8eae4bcc7e2a40f424adbbbc688085a915a63bacf7958ab",
+      "function": "key_exchange",
+      "identityContinuity": "unknown",
+      "line": 1,
+      "locator": "terraform/edge.tf#aws_lb_listener.payments_https.kex[P-256]",
+      "mosca": {
+        "atRisk": true,
+        "marginYears": "5.92",
+        "x": "10.00",
+        "y": "2.00",
+        "z": "6.08"
+      },
+      "nistCategory": null,
+      "owner": "payments",
+      "policyName": "ELBSecurityPolicy-2016-08",
+      "priority": "critical",
+      "protocol": "tls1.2",
+      "provider": "aws",
+      "quantumStatus": "shor_broken",
+      "recommendation": {
+        "action": "gateway_wrap",
+        "alternativesRejected": {
+          "native_pqc": "Backends can migrate to native PQC incrementally after the public boundary is protected.",
+          "self_hosted_gateway": "Avoid deploying an extra proxy tier when the managed edge natively supports hybrid ML-KEM."
+        },
+        "rationale": "The trust boundary is already a managed edge that supports a post-quantum TLS policy; switching the IaC policy protects client-to-edge traffic immediately with minimal blast radius.",
+        "ruleId": "QBOM-EDGE-001",
+        "sources": [
+          "NSA-PP-26-4956",
+          "NSA-CNSA2",
+          "NIST-FIPS-203"
+        ],
+        "wrapVia": "managed_edge_policy"
+      },
+      "resourceType": "aws_lb_listener",
+      "shelfLifeYears": {
+        "provenance": "owner_map:payments",
+        "value": "10"
+      },
+      "status": "open",
+      "sunsetDate": "2033-12-31",
+      "track": "in_scope",
+      "wrapVia": "managed_edge_policy"
+    },
+    {
+      "algorithm": "P-384",
+      "attributes": {
+        "cnsa2_compliant": false,
+        "policy_omitted": true,
+        "pqc_supported": false,
+        "tls_policy_attr": "ssl_policy"
+      },
+      "blockers": [],
+      "bomRef": "crypto:da3f46c38b830b1e",
+      "category": "web_cloud",
+      "classification": "classified",
+      "cnsa2Approved": false,
+      "evidence": [
+        {
+          "file": "terraform/edge.tf",
+          "line": 1,
+          "raw": "aws_lb_listener.payments_https ssl_policy=ELBSecurityPolicy-2016-08 (provider default)",
+          "scanner": "terraform"
+        }
+      ],
+      "exposure": {
+        "provenance": "asset_fact:aws:aws_lb_listener",
+        "value": "untrusted"
+      },
+      "file": "terraform/edge.tf",
+      "fingerprint": "da3f46c38b830b1ebfa69bb19e1a76b74d0d8699392954d7d6e30faf0613fa8a506d19b979c45acec70672a186d4a0e18d64794acf1dd89efcae8fd11bb0f21d",
+      "function": "key_exchange",
+      "identityContinuity": "unknown",
+      "line": 1,
+      "locator": "terraform/edge.tf#aws_lb_listener.payments_https.kex[P-384]",
+      "mosca": {
+        "atRisk": true,
+        "marginYears": "5.92",
+        "x": "10.00",
+        "y": "2.00",
+        "z": "6.08"
+      },
+      "nistCategory": null,
+      "owner": "payments",
+      "policyName": "ELBSecurityPolicy-2016-08",
+      "priority": "critical",
+      "protocol": "tls1.2",
+      "provider": "aws",
+      "quantumStatus": "shor_broken",
+      "recommendation": {
+        "action": "gateway_wrap",
+        "alternativesRejected": {
+          "native_pqc": "Backends can migrate to native PQC incrementally after the public boundary is protected.",
+          "self_hosted_gateway": "Avoid deploying an extra proxy tier when the managed edge natively supports hybrid ML-KEM."
+        },
+        "rationale": "The trust boundary is already a managed edge that supports a post-quantum TLS policy; switching the IaC policy protects client-to-edge traffic immediately with minimal blast radius.",
+        "ruleId": "QBOM-EDGE-001",
+        "sources": [
+          "NSA-PP-26-4956",
+          "NSA-CNSA2",
+          "NIST-FIPS-203"
+        ],
+        "wrapVia": "managed_edge_policy"
+      },
+      "resourceType": "aws_lb_listener",
+      "shelfLifeYears": {
+        "provenance": "owner_map:payments",
+        "value": "10"
+      },
+      "status": "open",
+      "sunsetDate": "2033-12-31",
+      "track": "in_scope",
+      "wrapVia": "managed_edge_policy"
+    },
+    {
+      "algorithm": "RSA-2048",
+      "attributes": {
+        "cnsa2_compliant": false,
+        "policy_omitted": true,
+        "pqc_supported": false,
+        "tls_policy_attr": "ssl_policy"
+      },
+      "blockers": [],
+      "bomRef": "crypto:053a3e78f16acbcd",
+      "category": "web_cloud",
+      "classification": "classified",
+      "cnsa2Approved": false,
+      "evidence": [
+        {
+          "file": "terraform/edge.tf",
+          "line": 1,
+          "raw": "aws_lb_listener.payments_https ssl_policy=ELBSecurityPolicy-2016-08 (provider default)",
+          "scanner": "terraform"
+        }
+      ],
+      "exposure": {
+        "provenance": "asset_fact:aws:aws_lb_listener",
+        "value": "untrusted"
+      },
+      "file": "terraform/edge.tf",
+      "fingerprint": "053a3e78f16acbcde215a597846521087f40d566fe34da5029ed9ccb6b2c8d542f4632df81d10da4af9f1bac2bd28ed2b4d64c99fe0397cb56d3cb8b88bef5ee",
+      "function": "key_exchange",
+      "identityContinuity": "unknown",
+      "line": 1,
+      "locator": "terraform/edge.tf#aws_lb_listener.payments_https.kex[RSA-2048]",
+      "mosca": {
+        "atRisk": true,
+        "marginYears": "5.92",
+        "x": "10.00",
+        "y": "2.00",
+        "z": "6.08"
+      },
+      "nistCategory": null,
+      "owner": "payments",
+      "policyName": "ELBSecurityPolicy-2016-08",
+      "priority": "critical",
+      "protocol": "tls1.2",
+      "provider": "aws",
+      "quantumStatus": "shor_broken",
+      "recommendation": {
+        "action": "gateway_wrap",
+        "alternativesRejected": {
+          "native_pqc": "Backends can migrate to native PQC incrementally after the public boundary is protected.",
+          "self_hosted_gateway": "Avoid deploying an extra proxy tier when the managed edge natively supports hybrid ML-KEM."
+        },
+        "rationale": "The trust boundary is already a managed edge that supports a post-quantum TLS policy; switching the IaC policy protects client-to-edge traffic immediately with minimal blast radius.",
+        "ruleId": "QBOM-EDGE-001",
+        "sources": [
+          "NSA-PP-26-4956",
+          "NSA-CNSA2",
+          "NIST-FIPS-203"
+        ],
+        "wrapVia": "managed_edge_policy"
+      },
+      "resourceType": "aws_lb_listener",
+      "shelfLifeYears": {
+        "provenance": "owner_map:payments",
+        "value": "10"
+      },
+      "status": "open",
+      "sunsetDate": "2033-12-31",
+      "track": "in_scope",
+      "wrapVia": "managed_edge_policy"
+    },
+    {
+      "algorithm": "TLS-1.2",
+      "attributes": {
+        "cnsa2_compliant": false,
+        "policy_omitted": true,
+        "pqc_supported": false,
+        "tls_policy_attr": "ssl_policy"
+      },
+      "blockers": [],
+      "bomRef": "crypto:111891f4f208a663",
+      "category": "web_cloud",
+      "classification": "classified",
+      "cnsa2Approved": false,
+      "evidence": [
+        {
+          "file": "terraform/edge.tf",
+          "line": 1,
+          "raw": "aws_lb_listener.payments_https ssl_policy=ELBSecurityPolicy-2016-08 (provider default)",
+          "scanner": "terraform"
+        }
+      ],
+      "exposure": {
+        "provenance": "asset_fact:aws:aws_lb_listener",
+        "value": "untrusted"
+      },
+      "file": "terraform/edge.tf",
+      "fingerprint": "111891f4f208a663be95ed3946ea868e788d1c39abb029dc9712fc910d8a625be369ef8d222630d08ea7a7c5a7be7880d1822e38fc580eea6b8c2d689e357123",
+      "function": "protocol",
+      "identityContinuity": "unknown",
+      "line": 1,
+      "locator": "terraform/edge.tf#aws_lb_listener.payments_https.min_protocol[tls1.2]",
+      "mosca": {
+        "atRisk": true,
+        "marginYears": "5.92",
+        "x": "10.00",
+        "y": "2.00",
+        "z": "6.08"
+      },
+      "nistCategory": null,
+      "owner": "payments",
+      "policyName": "ELBSecurityPolicy-2016-08",
+      "priority": "critical",
+      "protocol": "tls1.2",
+      "provider": "aws",
+      "quantumStatus": "shor_broken",
+      "recommendation": {
+        "action": "gateway_wrap",
+        "alternativesRejected": {
+          "library_upgrade": "Disable TLS <= 1.2 directly on the origin if the runtime already supports TLS 1.3 and PQC groups."
+        },
+        "rationale": "TLS 1.2 and earlier cannot negotiate standard ML-KEM hybrid key exchange and allow downgrade attacks; terminate TLS 1.3 with PQC at the boundary.",
+        "ruleId": "QBOM-TLS-004",
+        "sources": [
+          "NSA-PP-26-4956",
+          "NIST-IR-8547",
+          "CISA-PQC-ROADMAP"
+        ],
+        "wrapVia": "managed_edge_policy"
+      },
+      "resourceType": "aws_lb_listener",
+      "shelfLifeYears": {
+        "provenance": "owner_map:payments",
+        "value": "10"
+      },
+      "status": "open",
+      "sunsetDate": "2033-12-31",
+      "track": "in_scope",
+      "wrapVia": "managed_edge_policy"
+    },
+    {
+      "algorithm": "P-256",
+      "attributes": {
+        "cnsa2_compliant": false,
+        "policy_omitted": false,
+        "pqc_supported": false,
+        "tls_policy_attr": "tls.minimum_tls_version"
+      },
+      "blockers": [],
+      "bomRef": "crypto:cbf4c189b1136a58",
+      "category": "web_cloud",
+      "classification": "classified",
+      "cnsa2Approved": false,
+      "evidence": [
+        {
+          "file": "terraform/edge.tf",
+          "line": 1,
+          "raw": "azurerm_cdn_frontdoor_custom_domain.api_eu tls.minimum_tls_version=TLS12",
+          "scanner": "terraform"
+        }
+      ],
+      "exposure": {
+        "provenance": "asset_fact:azure:azurerm_cdn_frontdoor_custom_domain",
+        "value": "untrusted"
+      },
+      "file": "terraform/edge.tf",
+      "fingerprint": "cbf4c189b1136a581dbd1a24d71d0a2b5266294fbb448b18b0e7ca3e8801381b8feaa71c1a83cb83f7432d8c2199c19ae134976e5b1f18d08ca135f920939ec1",
+      "function": "key_exchange",
+      "identityContinuity": "unknown",
+      "line": 1,
+      "locator": "terraform/edge.tf#azurerm_cdn_frontdoor_custom_domain.api_eu.kex[P-256]",
+      "mosca": {
+        "atRisk": true,
+        "marginYears": "5.92",
+        "x": "10.00",
+        "y": "2.00",
+        "z": "6.08"
+      },
+      "nistCategory": null,
+      "owner": "payments",
+      "policyName": "TLS12",
+      "priority": "critical",
+      "protocol": "tls1.3",
+      "provider": "azure",
+      "quantumStatus": "shor_broken",
+      "recommendation": {
+        "action": "gateway_wrap",
+        "alternativesRejected": {
+          "native_pqc": "Backends can migrate to native PQC incrementally after the public boundary is protected.",
+          "self_hosted_gateway": "Avoid deploying an extra proxy tier when the managed edge natively supports hybrid ML-KEM."
+        },
+        "rationale": "The trust boundary is already a managed edge that supports a post-quantum TLS policy; switching the IaC policy protects client-to-edge traffic immediately with minimal blast radius.",
+        "ruleId": "QBOM-EDGE-001",
+        "sources": [
+          "NSA-PP-26-4956",
+          "NSA-CNSA2",
+          "NIST-FIPS-203"
+        ],
+        "wrapVia": "managed_edge_policy"
+      },
+      "resourceType": "azurerm_cdn_frontdoor_custom_domain",
+      "shelfLifeYears": {
+        "provenance": "owner_map:payments",
+        "value": "10"
+      },
+      "status": "open",
+      "sunsetDate": "2033-12-31",
+      "track": "in_scope",
+      "wrapVia": "managed_edge_policy"
+    },
+    {
+      "algorithm": "X25519",
+      "attributes": {
+        "cnsa2_compliant": false,
+        "policy_omitted": false,
+        "pqc_supported": false,
+        "tls_policy_attr": "tls.minimum_tls_version"
+      },
+      "blockers": [],
+      "bomRef": "crypto:fe3f0976903e57f5",
+      "category": "web_cloud",
+      "classification": "classified",
+      "cnsa2Approved": false,
+      "evidence": [
+        {
+          "file": "terraform/edge.tf",
+          "line": 1,
+          "raw": "azurerm_cdn_frontdoor_custom_domain.api_eu tls.minimum_tls_version=TLS12",
+          "scanner": "terraform"
+        }
+      ],
+      "exposure": {
+        "provenance": "asset_fact:azure:azurerm_cdn_frontdoor_custom_domain",
+        "value": "untrusted"
+      },
+      "file": "terraform/edge.tf",
+      "fingerprint": "fe3f0976903e57f5f5bde09ba5aa1d41edd31b8174d72bcbe95745a6a6bee9b3a87f7cc7b0973d71eda0df6b87e73676bd4f3a9bd981ed7495b2b5868aa9f12e",
+      "function": "key_exchange",
+      "identityContinuity": "unknown",
+      "line": 1,
+      "locator": "terraform/edge.tf#azurerm_cdn_frontdoor_custom_domain.api_eu.kex[X25519]",
+      "mosca": {
+        "atRisk": true,
+        "marginYears": "5.92",
+        "x": "10.00",
+        "y": "2.00",
+        "z": "6.08"
+      },
+      "nistCategory": null,
+      "owner": "payments",
+      "policyName": "TLS12",
+      "priority": "critical",
+      "protocol": "tls1.3",
+      "provider": "azure",
+      "quantumStatus": "shor_broken",
+      "recommendation": {
+        "action": "gateway_wrap",
+        "alternativesRejected": {
+          "native_pqc": "Backends can migrate to native PQC incrementally after the public boundary is protected.",
+          "self_hosted_gateway": "Avoid deploying an extra proxy tier when the managed edge natively supports hybrid ML-KEM."
+        },
+        "rationale": "The trust boundary is already a managed edge that supports a post-quantum TLS policy; switching the IaC policy protects client-to-edge traffic immediately with minimal blast radius.",
+        "ruleId": "QBOM-EDGE-001",
+        "sources": [
+          "NSA-PP-26-4956",
+          "NSA-CNSA2",
+          "NIST-FIPS-203"
+        ],
+        "wrapVia": "managed_edge_policy"
+      },
+      "resourceType": "azurerm_cdn_frontdoor_custom_domain",
+      "shelfLifeYears": {
+        "provenance": "owner_map:payments",
+        "value": "10"
+      },
+      "status": "open",
+      "sunsetDate": "2033-12-31",
+      "track": "in_scope",
+      "wrapVia": "managed_edge_policy"
+    },
+    {
+      "algorithm": "TLS-1.2",
+      "attributes": {
+        "cnsa2_compliant": false,
+        "policy_omitted": false,
+        "pqc_supported": false,
+        "tls_policy_attr": "tls.minimum_tls_version"
+      },
+      "blockers": [],
+      "bomRef": "crypto:677cb33b65bbb233",
+      "category": "web_cloud",
+      "classification": "classified",
+      "cnsa2Approved": false,
+      "evidence": [
+        {
+          "file": "terraform/edge.tf",
+          "line": 1,
+          "raw": "azurerm_cdn_frontdoor_custom_domain.api_eu tls.minimum_tls_version=TLS12",
+          "scanner": "terraform"
+        }
+      ],
+      "exposure": {
+        "provenance": "asset_fact:azure:azurerm_cdn_frontdoor_custom_domain",
+        "value": "untrusted"
+      },
+      "file": "terraform/edge.tf",
+      "fingerprint": "677cb33b65bbb233ca754ce1846baa08b0f9c531c98e4e629339e492a63d62cb512f332e615dfe5fb65ccabfd0381f69b0b6e423137d6c9e9d33001f9de84cf9",
+      "function": "protocol",
+      "identityContinuity": "unknown",
+      "line": 1,
+      "locator": "terraform/edge.tf#azurerm_cdn_frontdoor_custom_domain.api_eu.min_protocol[tls1.2]",
+      "mosca": {
+        "atRisk": true,
+        "marginYears": "5.92",
+        "x": "10.00",
+        "y": "2.00",
+        "z": "6.08"
+      },
+      "nistCategory": null,
+      "owner": "payments",
+      "policyName": "TLS12",
+      "priority": "critical",
+      "protocol": "tls1.2",
+      "provider": "azure",
+      "quantumStatus": "shor_broken",
+      "recommendation": {
+        "action": "gateway_wrap",
+        "alternativesRejected": {
+          "library_upgrade": "Disable TLS <= 1.2 directly on the origin if the runtime already supports TLS 1.3 and PQC groups."
+        },
+        "rationale": "TLS 1.2 and earlier cannot negotiate standard ML-KEM hybrid key exchange and allow downgrade attacks; terminate TLS 1.3 with PQC at the boundary.",
+        "ruleId": "QBOM-TLS-004",
+        "sources": [
+          "NSA-PP-26-4956",
+          "NIST-IR-8547",
+          "CISA-PQC-ROADMAP"
+        ],
+        "wrapVia": "managed_edge_policy"
+      },
+      "resourceType": "azurerm_cdn_frontdoor_custom_domain",
+      "shelfLifeYears": {
+        "provenance": "owner_map:payments",
+        "value": "10"
+      },
+      "status": "open",
+      "sunsetDate": "2033-12-31",
+      "track": "in_scope",
+      "wrapVia": "managed_edge_policy"
+    },
+    {
+      "algorithm": "P-256",
+      "attributes": {
+        "cnsa2_compliant": false,
+        "policy_omitted": false,
+        "pqc_supported": false,
+        "tls_policy_attr": "profile"
+      },
+      "blockers": [],
+      "bomRef": "crypto:e39e6dcb441686e6",
+      "category": "web_cloud",
+      "classification": "classified",
+      "cnsa2Approved": false,
+      "evidence": [
+        {
+          "file": "terraform/edge.tf",
+          "line": 1,
+          "raw": "google_compute_ssl_policy.public_lb profile=COMPATIBLE",
+          "scanner": "terraform"
+        }
+      ],
+      "exposure": {
+        "provenance": "asset_fact:gcp:google_compute_ssl_policy",
+        "value": "untrusted"
+      },
+      "file": "terraform/edge.tf",
+      "fingerprint": "e39e6dcb441686e6c7b6139ae986e17d6deb3f2b908106456381a920f64e9f6b8d57b83d473281751222ffc2c8eebbdef5f32e2302feb68d5b3af97e3fcd8b44",
+      "function": "key_exchange",
+      "identityContinuity": "unknown",
+      "line": 1,
+      "locator": "terraform/edge.tf#google_compute_ssl_policy.public_lb.kex[P-256]",
+      "mosca": {
+        "atRisk": true,
+        "marginYears": "5.92",
+        "x": "10.00",
+        "y": "2.00",
+        "z": "6.08"
+      },
+      "nistCategory": null,
+      "owner": "payments",
+      "policyName": "COMPATIBLE",
+      "priority": "critical",
+      "protocol": "tls1.3",
+      "provider": "gcp",
+      "quantumStatus": "shor_broken",
+      "recommendation": {
+        "action": "gateway_wrap",
+        "alternativesRejected": {
+          "native_pqc": "Backends can migrate to native PQC incrementally after the public boundary is protected.",
+          "self_hosted_gateway": "Avoid deploying an extra proxy tier when the managed edge natively supports hybrid ML-KEM."
+        },
+        "rationale": "The trust boundary is already a managed edge that supports a post-quantum TLS policy; switching the IaC policy protects client-to-edge traffic immediately with minimal blast radius.",
+        "ruleId": "QBOM-EDGE-001",
+        "sources": [
+          "NSA-PP-26-4956",
+          "NSA-CNSA2",
+          "NIST-FIPS-203"
+        ],
+        "wrapVia": "managed_edge_policy"
+      },
+      "resourceType": "google_compute_ssl_policy",
+      "shelfLifeYears": {
+        "provenance": "owner_map:payments",
+        "value": "10"
+      },
+      "status": "open",
+      "sunsetDate": "2033-12-31",
+      "track": "in_scope",
+      "wrapVia": "managed_edge_policy"
+    },
+    {
+      "algorithm": "RSA-2048",
+      "attributes": {
+        "cnsa2_compliant": false,
+        "policy_omitted": false,
+        "pqc_supported": false,
+        "tls_policy_attr": "profile"
+      },
+      "blockers": [],
+      "bomRef": "crypto:e58db098b907b118",
+      "category": "web_cloud",
+      "classification": "classified",
+      "cnsa2Approved": false,
+      "evidence": [
+        {
+          "file": "terraform/edge.tf",
+          "line": 1,
+          "raw": "google_compute_ssl_policy.public_lb profile=COMPATIBLE",
+          "scanner": "terraform"
+        }
+      ],
+      "exposure": {
+        "provenance": "asset_fact:gcp:google_compute_ssl_policy",
+        "value": "untrusted"
+      },
+      "file": "terraform/edge.tf",
+      "fingerprint": "e58db098b907b118d5ee5f98efa725fa6b414bb6e9c29aa77de18add49800dc6650d2c4dff12586f33e00789b972657c395182ca43f6d7d71eba09f4c178c20e",
+      "function": "key_exchange",
+      "identityContinuity": "unknown",
+      "line": 1,
+      "locator": "terraform/edge.tf#google_compute_ssl_policy.public_lb.kex[RSA-2048]",
+      "mosca": {
+        "atRisk": true,
+        "marginYears": "5.92",
+        "x": "10.00",
+        "y": "2.00",
+        "z": "6.08"
+      },
+      "nistCategory": null,
+      "owner": "payments",
+      "policyName": "COMPATIBLE",
+      "priority": "critical",
+      "protocol": "tls1.3",
+      "provider": "gcp",
+      "quantumStatus": "shor_broken",
+      "recommendation": {
+        "action": "gateway_wrap",
+        "alternativesRejected": {
+          "native_pqc": "Backends can migrate to native PQC incrementally after the public boundary is protected.",
+          "self_hosted_gateway": "Avoid deploying an extra proxy tier when the managed edge natively supports hybrid ML-KEM."
+        },
+        "rationale": "The trust boundary is already a managed edge that supports a post-quantum TLS policy; switching the IaC policy protects client-to-edge traffic immediately with minimal blast radius.",
+        "ruleId": "QBOM-EDGE-001",
+        "sources": [
+          "NSA-PP-26-4956",
+          "NSA-CNSA2",
+          "NIST-FIPS-203"
+        ],
+        "wrapVia": "managed_edge_policy"
+      },
+      "resourceType": "google_compute_ssl_policy",
+      "shelfLifeYears": {
+        "provenance": "owner_map:payments",
+        "value": "10"
+      },
+      "status": "open",
+      "sunsetDate": "2033-12-31",
+      "track": "in_scope",
+      "wrapVia": "managed_edge_policy"
+    },
+    {
+      "algorithm": "X25519",
+      "attributes": {
+        "cnsa2_compliant": false,
+        "policy_omitted": false,
+        "pqc_supported": false,
+        "tls_policy_attr": "profile"
+      },
+      "blockers": [],
+      "bomRef": "crypto:bae401b29e93fec6",
+      "category": "web_cloud",
+      "classification": "classified",
+      "cnsa2Approved": false,
+      "evidence": [
+        {
+          "file": "terraform/edge.tf",
+          "line": 1,
+          "raw": "google_compute_ssl_policy.public_lb profile=COMPATIBLE",
+          "scanner": "terraform"
+        }
+      ],
+      "exposure": {
+        "provenance": "asset_fact:gcp:google_compute_ssl_policy",
+        "value": "untrusted"
+      },
+      "file": "terraform/edge.tf",
+      "fingerprint": "bae401b29e93fec6deafe68aa6f0fe1bd391723b09191e2ff7bc8f4cf9a0e2a9fa1d3b18c1c6d97747523fe4b22cbc7a39a4a9558e4aacc1da01228b63011c81",
+      "function": "key_exchange",
+      "identityContinuity": "unknown",
+      "line": 1,
+      "locator": "terraform/edge.tf#google_compute_ssl_policy.public_lb.kex[X25519]",
+      "mosca": {
+        "atRisk": true,
+        "marginYears": "5.92",
+        "x": "10.00",
+        "y": "2.00",
+        "z": "6.08"
+      },
+      "nistCategory": null,
+      "owner": "payments",
+      "policyName": "COMPATIBLE",
+      "priority": "critical",
+      "protocol": "tls1.3",
+      "provider": "gcp",
+      "quantumStatus": "shor_broken",
+      "recommendation": {
+        "action": "gateway_wrap",
+        "alternativesRejected": {
+          "native_pqc": "Backends can migrate to native PQC incrementally after the public boundary is protected.",
+          "self_hosted_gateway": "Avoid deploying an extra proxy tier when the managed edge natively supports hybrid ML-KEM."
+        },
+        "rationale": "The trust boundary is already a managed edge that supports a post-quantum TLS policy; switching the IaC policy protects client-to-edge traffic immediately with minimal blast radius.",
+        "ruleId": "QBOM-EDGE-001",
+        "sources": [
+          "NSA-PP-26-4956",
+          "NSA-CNSA2",
+          "NIST-FIPS-203"
+        ],
+        "wrapVia": "managed_edge_policy"
+      },
+      "resourceType": "google_compute_ssl_policy",
+      "shelfLifeYears": {
+        "provenance": "owner_map:payments",
+        "value": "10"
+      },
+      "status": "open",
+      "sunsetDate": "2033-12-31",
+      "track": "in_scope",
+      "wrapVia": "managed_edge_policy"
+    },
+    {
+      "algorithm": "TLS-1.0",
+      "attributes": {
+        "cnsa2_compliant": false,
+        "policy_omitted": false,
+        "pqc_supported": false,
+        "tls_policy_attr": "profile"
+      },
+      "blockers": [],
+      "bomRef": "crypto:16559f1f2b7ae69c",
+      "category": "web_cloud",
+      "classification": "classified",
+      "cnsa2Approved": false,
+      "evidence": [
+        {
+          "file": "terraform/edge.tf",
+          "line": 1,
+          "raw": "google_compute_ssl_policy.public_lb profile=COMPATIBLE",
+          "scanner": "terraform"
+        }
+      ],
+      "exposure": {
+        "provenance": "asset_fact:gcp:google_compute_ssl_policy",
+        "value": "untrusted"
+      },
+      "file": "terraform/edge.tf",
+      "fingerprint": "16559f1f2b7ae69c77b9c0280709d8e4a99b6f2638f44f38257051729aac83fe377152bdddb6bed43c800cc9f8eaf9814410f311253684f287ad4cb1a7a829cf",
+      "function": "protocol",
+      "identityContinuity": "unknown",
+      "line": 1,
+      "locator": "terraform/edge.tf#google_compute_ssl_policy.public_lb.min_protocol[tls1.0]",
+      "mosca": {
+        "atRisk": true,
+        "marginYears": "5.92",
+        "x": "10.00",
+        "y": "2.00",
+        "z": "6.08"
+      },
+      "nistCategory": null,
+      "owner": "payments",
+      "policyName": "COMPATIBLE",
+      "priority": "critical",
+      "protocol": "tls1.0",
+      "provider": "gcp",
+      "quantumStatus": "shor_broken",
+      "recommendation": {
+        "action": "gateway_wrap",
+        "alternativesRejected": {
+          "library_upgrade": "Disable TLS <= 1.2 directly on the origin if the runtime already supports TLS 1.3 and PQC groups."
+        },
+        "rationale": "TLS 1.2 and earlier cannot negotiate standard ML-KEM hybrid key exchange and allow downgrade attacks; terminate TLS 1.3 with PQC at the boundary.",
+        "ruleId": "QBOM-TLS-004",
+        "sources": [
+          "NSA-PP-26-4956",
+          "NIST-IR-8547",
+          "CISA-PQC-ROADMAP"
+        ],
+        "wrapVia": "managed_edge_policy"
+      },
+      "resourceType": "google_compute_ssl_policy",
+      "shelfLifeYears": {
+        "provenance": "owner_map:payments",
+        "value": "10"
+      },
+      "status": "open",
+      "sunsetDate": "2033-12-31",
+      "track": "in_scope",
+      "wrapVia": "managed_edge_policy"
+    }
+  ],
+  "cbom": {
+    "bomFormat": "CycloneDX",
+    "components": [
+      {
+        "bom-ref": "crypto:014430ab624cb57a",
+        "cryptoProperties": {
+          "algorithmProperties": {
+            "classicalSecurityLevel": 384,
+            "cryptoFunctions": [
+              "digest"
+            ],
+            "nistQuantumSecurityLevel": 3,
+            "primitive": "hash"
+          },
+          "assetType": "algorithm"
+        },
+        "evidence": {
+          "occurrences": [
+            {
+              "line": 9,
+              "location": "ipsec/swanctl.conf"
+            }
+          ]
+        },
+        "name": "SHA-384",
+        "properties": [
+          {
+            "name": "qbom:locator",
+            "value": "ipsec/swanctl.conf#conn[wan-pqc].ike_hash[sha384]"
+          },
+          {
+            "name": "qbom:function",
+            "value": "hash"
+          },
+          {
+            "name": "qbom:algorithm",
+            "value": "SHA-384"
+          },
+          {
+            "name": "qbom:protocol",
+            "value": "ikev2"
+          },
+          {
+            "name": "qbom:scanner",
+            "value": "ipsec"
+          },
+          {
+            "name": "qbom:category",
+            "value": "networking_vpn"
+          },
+          {
+            "name": "qbom:track",
+            "value": "in_scope"
+          },
+          {
+            "name": "qbom:identity_continuity",
+            "value": "unknown"
+          },
+          {
+            "name": "qbom:evidence_raw",
+            "value": "proposals = aes256gcm16-sha384-ecp384-ke1_mlkem1024"
+          },
+          {
+            "name": "qbom:file",
+            "value": "ipsec/swanctl.conf"
+          },
+          {
+            "name": "qbom:line",
+            "value": "9"
+          },
+          {
+            "name": "qbom:attributes_json",
+            "value": "{\"fragmentation\": true}"
+          }
+        ],
+        "type": "cryptographic-asset"
+      },
+      {
+        "bom-ref": "crypto:053a3e78f16acbcd",
+        "cryptoProperties": {
+          "algorithmProperties": {
+            "classicalSecurityLevel": 112,
+            "cryptoFunctions": [
+              "keyderive",
+              "encapsulate"
+            ],
+            "nistQuantumSecurityLevel": null,
+            "primitive": "pke"
+          },
+          "assetType": "algorithm"
+        },
+        "evidence": {
+          "occurrences": [
+            {
+              "line": 1,
+              "location": "terraform/edge.tf"
+            }
+          ]
+        },
+        "name": "RSA-2048",
+        "properties": [
+          {
+            "name": "qbom:locator",
+            "value": "terraform/edge.tf#aws_lb_listener.payments_https.kex[RSA-2048]"
+          },
+          {
+            "name": "qbom:function",
+            "value": "key_exchange"
+          },
+          {
+            "name": "qbom:algorithm",
+            "value": "RSA-2048"
+          },
+          {
+            "name": "qbom:protocol",
+            "value": "tls1.2"
+          },
+          {
+            "name": "qbom:scanner",
+            "value": "terraform"
+          },
+          {
+            "name": "qbom:category",
+            "value": "web_cloud"
+          },
+          {
+            "name": "qbom:track",
+            "value": "in_scope"
+          },
+          {
+            "name": "qbom:identity_continuity",
+            "value": "unknown"
+          },
+          {
+            "name": "qbom:evidence_raw",
+            "value": "aws_lb_listener.payments_https ssl_policy=ELBSecurityPolicy-2016-08 (provider default)"
+          },
+          {
+            "name": "qbom:file",
+            "value": "terraform/edge.tf"
+          },
+          {
+            "name": "qbom:line",
+            "value": "1"
+          },
+          {
+            "name": "qbom:exposure_hint",
+            "value": "untrusted"
+          },
+          {
+            "name": "qbom:exposure_provenance",
+            "value": "asset_fact:aws:aws_lb_listener"
+          },
+          {
+            "name": "qbom:provider",
+            "value": "aws"
+          },
+          {
+            "name": "qbom:resource_type",
+            "value": "aws_lb_listener"
+          },
+          {
+            "name": "qbom:policy_name",
+            "value": "ELBSecurityPolicy-2016-08"
+          },
+          {
+            "name": "qbom:wrap_via",
+            "value": "managed_edge_policy"
+          },
+          {
+            "name": "qbom:attributes_json",
+            "value": "{\"cnsa2_compliant\": false, \"policy_omitted\": true, \"pqc_supported\": false, \"tls_policy_attr\": \"ssl_policy\"}"
+          }
+        ],
+        "type": "cryptographic-asset"
+      },
+      {
+        "bom-ref": "crypto:111891f4f208a663",
+        "cryptoProperties": {
+          "assetType": "protocol",
+          "protocolProperties": {
+            "type": "tls",
+            "version": "1.2"
+          }
+        },
+        "evidence": {
+          "occurrences": [
+            {
+              "line": 1,
+              "location": "terraform/edge.tf"
+            }
+          ]
+        },
+        "name": "TLS-1.2",
+        "properties": [
+          {
+            "name": "qbom:locator",
+            "value": "terraform/edge.tf#aws_lb_listener.payments_https.min_protocol[tls1.2]"
+          },
+          {
+            "name": "qbom:function",
+            "value": "protocol"
+          },
+          {
+            "name": "qbom:algorithm",
+            "value": "TLS-1.2"
+          },
+          {
+            "name": "qbom:protocol",
+            "value": "tls1.2"
+          },
+          {
+            "name": "qbom:scanner",
+            "value": "terraform"
+          },
+          {
+            "name": "qbom:category",
+            "value": "web_cloud"
+          },
+          {
+            "name": "qbom:track",
+            "value": "in_scope"
+          },
+          {
+            "name": "qbom:identity_continuity",
+            "value": "unknown"
+          },
+          {
+            "name": "qbom:evidence_raw",
+            "value": "aws_lb_listener.payments_https ssl_policy=ELBSecurityPolicy-2016-08 (provider default)"
+          },
+          {
+            "name": "qbom:file",
+            "value": "terraform/edge.tf"
+          },
+          {
+            "name": "qbom:line",
+            "value": "1"
+          },
+          {
+            "name": "qbom:exposure_hint",
+            "value": "untrusted"
+          },
+          {
+            "name": "qbom:exposure_provenance",
+            "value": "asset_fact:aws:aws_lb_listener"
+          },
+          {
+            "name": "qbom:provider",
+            "value": "aws"
+          },
+          {
+            "name": "qbom:resource_type",
+            "value": "aws_lb_listener"
+          },
+          {
+            "name": "qbom:policy_name",
+            "value": "ELBSecurityPolicy-2016-08"
+          },
+          {
+            "name": "qbom:wrap_via",
+            "value": "managed_edge_policy"
+          },
+          {
+            "name": "qbom:attributes_json",
+            "value": "{\"cnsa2_compliant\": false, \"policy_omitted\": true, \"pqc_supported\": false, \"tls_policy_attr\": \"ssl_policy\"}"
+          }
+        ],
+        "type": "cryptographic-asset"
+      },
+      {
+        "bom-ref": "crypto:16559f1f2b7ae69c",
+        "cryptoProperties": {
+          "assetType": "protocol",
+          "protocolProperties": {
+            "type": "tls",
+            "version": "1.0"
+          }
+        },
+        "evidence": {
+          "occurrences": [
+            {
+              "line": 1,
+              "location": "terraform/edge.tf"
+            }
+          ]
+        },
+        "name": "TLS-1.0",
+        "properties": [
+          {
+            "name": "qbom:locator",
+            "value": "terraform/edge.tf#google_compute_ssl_policy.public_lb.min_protocol[tls1.0]"
+          },
+          {
+            "name": "qbom:function",
+            "value": "protocol"
+          },
+          {
+            "name": "qbom:algorithm",
+            "value": "TLS-1.0"
+          },
+          {
+            "name": "qbom:protocol",
+            "value": "tls1.0"
+          },
+          {
+            "name": "qbom:scanner",
+            "value": "terraform"
+          },
+          {
+            "name": "qbom:category",
+            "value": "web_cloud"
+          },
+          {
+            "name": "qbom:track",
+            "value": "in_scope"
+          },
+          {
+            "name": "qbom:identity_continuity",
+            "value": "unknown"
+          },
+          {
+            "name": "qbom:evidence_raw",
+            "value": "google_compute_ssl_policy.public_lb profile=COMPATIBLE"
+          },
+          {
+            "name": "qbom:file",
+            "value": "terraform/edge.tf"
+          },
+          {
+            "name": "qbom:line",
+            "value": "1"
+          },
+          {
+            "name": "qbom:exposure_hint",
+            "value": "untrusted"
+          },
+          {
+            "name": "qbom:exposure_provenance",
+            "value": "asset_fact:gcp:google_compute_ssl_policy"
+          },
+          {
+            "name": "qbom:provider",
+            "value": "gcp"
+          },
+          {
+            "name": "qbom:resource_type",
+            "value": "google_compute_ssl_policy"
+          },
+          {
+            "name": "qbom:policy_name",
+            "value": "COMPATIBLE"
+          },
+          {
+            "name": "qbom:wrap_via",
+            "value": "managed_edge_policy"
+          },
+          {
+            "name": "qbom:attributes_json",
+            "value": "{\"cnsa2_compliant\": false, \"policy_omitted\": false, \"pqc_supported\": false, \"tls_policy_attr\": \"profile\"}"
+          }
+        ],
+        "type": "cryptographic-asset"
+      },
+      {
+        "bom-ref": "crypto:1e80157b59ab5553",
+        "cryptoProperties": {
+          "algorithmProperties": {
+            "classicalSecurityLevel": 128,
+            "cryptoFunctions": [
+              "keyderive",
+              "encapsulate"
+            ],
+            "nistQuantumSecurityLevel": null,
+            "primitive": "key-agree"
+          },
+          "assetType": "algorithm"
+        },
+        "evidence": {
+          "occurrences": [
+            {
+              "line": 8,
+              "location": "nginx/edge.conf"
+            }
+          ]
+        },
+        "name": "P-256",
+        "properties": [
+          {
+            "name": "qbom:locator",
+            "value": "nginx/edge.conf#server[payments.example.com].ssl_ecdh_curve[prime256v1]"
+          },
+          {
+            "name": "qbom:function",
+            "value": "key_exchange"
+          },
+          {
+            "name": "qbom:algorithm",
+            "value": "P-256"
+          },
+          {
+            "name": "qbom:protocol",
+            "value": "tls1.3"
+          },
+          {
+            "name": "qbom:scanner",
+            "value": "nginx"
+          },
+          {
+            "name": "qbom:category",
+            "value": "web_cloud"
+          },
+          {
+            "name": "qbom:track",
+            "value": "in_scope"
+          },
+          {
+            "name": "qbom:identity_continuity",
+            "value": "unknown"
+          },
+          {
+            "name": "qbom:evidence_raw",
+            "value": "ssl_ecdh_curve X25519:prime256v1;"
+          },
+          {
+            "name": "qbom:file",
+            "value": "nginx/edge.conf"
+          },
+          {
+            "name": "qbom:line",
+            "value": "8"
+          },
+          {
+            "name": "qbom:wrap_via",
+            "value": "self_hosted_gateway"
+          }
+        ],
+        "type": "cryptographic-asset"
+      },
+      {
+        "bom-ref": "crypto:2a9121a46b10e4ee",
+        "cryptoProperties": {
+          "algorithmProperties": {
+            "classicalSecurityLevel": 128,
+            "cryptoFunctions": [
+              "keyderive",
+              "encapsulate"
+            ],
+            "nistQuantumSecurityLevel": null,
+            "primitive": "key-agree"
+          },
+          "assetType": "algorithm"
+        },
+        "evidence": {
+          "occurrences": [
+            {
+              "line": 1,
+              "location": "terraform/edge.tf"
+            }
+          ]
+        },
+        "name": "P-256",
+        "properties": [
+          {
+            "name": "qbom:locator",
+            "value": "terraform/edge.tf#aws_cloudfront_distribution.portal.origin[onprem-origin].kex[P-256]"
+          },
+          {
+            "name": "qbom:function",
+            "value": "key_exchange"
+          },
+          {
+            "name": "qbom:algorithm",
+            "value": "P-256"
+          },
+          {
+            "name": "qbom:protocol",
+            "value": "tls1.2"
+          },
+          {
+            "name": "qbom:scanner",
+            "value": "terraform"
+          },
+          {
+            "name": "qbom:category",
+            "value": "web_cloud"
+          },
+          {
+            "name": "qbom:track",
+            "value": "in_scope"
+          },
+          {
+            "name": "qbom:identity_continuity",
+            "value": "unknown"
+          },
+          {
+            "name": "qbom:evidence_raw",
+            "value": "aws_cloudfront_distribution.portal origin[onprem-origin] edge->origin leg"
+          },
+          {
+            "name": "qbom:file",
+            "value": "terraform/edge.tf"
+          },
+          {
+            "name": "qbom:line",
+            "value": "1"
+          },
+          {
+            "name": "qbom:exposure_hint",
+            "value": "untrusted"
+          },
+          {
+            "name": "qbom:exposure_provenance",
+            "value": "asset_fact:aws:aws_cloudfront_distribution.origin_leg"
+          },
+          {
+            "name": "qbom:provider",
+            "value": "aws"
+          },
+          {
+            "name": "qbom:resource_type",
+            "value": "aws_cloudfront_distribution.origin"
+          },
+          {
+            "name": "qbom:policy_name",
+            "value": "Origin-TLS-1.2-Classical"
+          },
+          {
+            "name": "qbom:wrap_via",
+            "value": "self_hosted_gateway"
+          },
+          {
+            "name": "qbom:attributes_json",
+            "value": "{\"leg\": \"edge_to_origin\", \"origin_id\": \"onprem-origin\"}"
+          }
+        ],
+        "type": "cryptographic-asset"
+      },
+      {
+        "bom-ref": "crypto:424d6062690ebe72",
+        "cryptoProperties": {
+          "algorithmProperties": {
+            "classicalSecurityLevel": 128,
+            "cryptoFunctions": [
+              "keyderive",
+              "encapsulate"
+            ],
+            "nistQuantumSecurityLevel": null,
+            "primitive": "key-agree"
+          },
+          "assetType": "algorithm"
+        },
+        "evidence": {
+          "occurrences": [
+            {
+              "line": 1,
+              "location": "k8s/ingress.yaml"
+            }
+          ]
+        },
+        "name": "ECDHE",
+        "properties": [
+          {
+            "name": "qbom:locator",
+            "value": "k8s/ingress.yaml#Deployment/payments/legacy-proxy.container[proxy].image"
+          },
+          {
+            "name": "qbom:function",
+            "value": "key_exchange"
+          },
+          {
+            "name": "qbom:algorithm",
+            "value": "ECDHE"
+          },
+          {
+            "name": "qbom:protocol",
+            "value": "tls1.2"
+          },
+          {
+            "name": "qbom:scanner",
+            "value": "kubernetes"
+          },
+          {
+            "name": "qbom:category",
+            "value": "web_cloud"
+          },
+          {
+            "name": "qbom:track",
+            "value": "in_scope"
+          },
+          {
+            "name": "qbom:identity_continuity",
+            "value": "unknown"
+          },
+          {
+            "name": "qbom:evidence_raw",
+            "value": "Deployment payments/legacy-proxy image=nginx:1.25-bookworm"
+          },
+          {
+            "name": "qbom:file",
+            "value": "k8s/ingress.yaml"
+          },
+          {
+            "name": "qbom:line",
+            "value": "1"
+          },
+          {
+            "name": "qbom:wrap_via",
+            "value": "self_hosted_gateway"
+          },
+          {
+            "name": "qbom:attributes_json",
+            "value": "{\"component_image\": \"nginx:1.25-bookworm\"}"
+          }
+        ],
+        "type": "cryptographic-asset"
+      },
+      {
+        "bom-ref": "crypto:45bb814020de333c",
+        "cryptoProperties": {
+          "algorithmProperties": {
+            "classicalSecurityLevel": 192,
+            "cryptoFunctions": [
+              "keyderive",
+              "encapsulate"
+            ],
+            "nistQuantumSecurityLevel": null,
+            "primitive": "key-agree"
+          },
+          "assetType": "algorithm"
+        },
+        "evidence": {
+          "occurrences": [
+            {
+              "line": 4,
+              "location": "ipsec/swanctl.conf"
+            }
+          ]
+        },
+        "name": "P-384",
+        "properties": [
+          {
+            "name": "qbom:locator",
+            "value": "ipsec/swanctl.conf#conn[wan-legacy].ike_kex[ecp384]"
+          },
+          {
+            "name": "qbom:function",
+            "value": "key_exchange"
+          },
+          {
+            "name": "qbom:algorithm",
+            "value": "P-384"
+          },
+          {
+            "name": "qbom:protocol",
+            "value": "ikev2"
+          },
+          {
+            "name": "qbom:scanner",
+            "value": "ipsec"
+          },
+          {
+            "name": "qbom:category",
+            "value": "networking_vpn"
+          },
+          {
+            "name": "qbom:track",
+            "value": "in_scope"
+          },
+          {
+            "name": "qbom:identity_continuity",
+            "value": "unknown"
+          },
+          {
+            "name": "qbom:evidence_raw",
+            "value": "proposals = aes256gcm16-sha384-ecp384"
+          },
+          {
+            "name": "qbom:file",
+            "value": "ipsec/swanctl.conf"
+          },
+          {
+            "name": "qbom:line",
+            "value": "4"
+          },
+          {
+            "name": "qbom:wrap_via",
+            "value": "ipsec_tunnel"
+          },
+          {
+            "name": "qbom:attributes_json",
+            "value": "{\"fragmentation\": true, \"rfc9370\": false}"
+          }
+        ],
+        "type": "cryptographic-asset"
+      },
+      {
+        "bom-ref": "crypto:4a06899736bef320",
+        "cryptoProperties": {
+          "assetType": "protocol",
+          "protocolProperties": {
+            "type": "tls",
+            "version": "1.3"
+          }
+        },
+        "evidence": {
+          "occurrences": [
+            {
+              "line": 7,
+              "location": "nginx/edge.conf"
+            }
+          ]
+        },
+        "name": "TLS-1.3",
+        "properties": [
+          {
+            "name": "qbom:locator",
+            "value": "nginx/edge.conf#server[payments.example.com].ssl_protocols[TLSv1.3]"
+          },
+          {
+            "name": "qbom:function",
+            "value": "protocol"
+          },
+          {
+            "name": "qbom:algorithm",
+            "value": "TLS-1.3"
+          },
+          {
+            "name": "qbom:protocol",
+            "value": "tls1.3"
+          },
+          {
+            "name": "qbom:scanner",
+            "value": "nginx"
+          },
+          {
+            "name": "qbom:category",
+            "value": "web_cloud"
+          },
+          {
+            "name": "qbom:track",
+            "value": "in_scope"
+          },
+          {
+            "name": "qbom:identity_continuity",
+            "value": "unknown"
+          },
+          {
+            "name": "qbom:evidence_raw",
+            "value": "ssl_protocols TLSv1.2 TLSv1.3;"
+          },
+          {
+            "name": "qbom:file",
+            "value": "nginx/edge.conf"
+          },
+          {
+            "name": "qbom:line",
+            "value": "7"
+          },
+          {
+            "name": "qbom:wrap_via",
+            "value": "self_hosted_gateway"
+          }
+        ],
+        "type": "cryptographic-asset"
+      },
+      {
+        "bom-ref": "crypto:677cb33b65bbb233",
+        "cryptoProperties": {
+          "assetType": "protocol",
+          "protocolProperties": {
+            "type": "tls",
+            "version": "1.2"
+          }
+        },
+        "evidence": {
+          "occurrences": [
+            {
+              "line": 1,
+              "location": "terraform/edge.tf"
+            }
+          ]
+        },
+        "name": "TLS-1.2",
+        "properties": [
+          {
+            "name": "qbom:locator",
+            "value": "terraform/edge.tf#azurerm_cdn_frontdoor_custom_domain.api_eu.min_protocol[tls1.2]"
+          },
+          {
+            "name": "qbom:function",
+            "value": "protocol"
+          },
+          {
+            "name": "qbom:algorithm",
+            "value": "TLS-1.2"
+          },
+          {
+            "name": "qbom:protocol",
+            "value": "tls1.2"
+          },
+          {
+            "name": "qbom:scanner",
+            "value": "terraform"
+          },
+          {
+            "name": "qbom:category",
+            "value": "web_cloud"
+          },
+          {
+            "name": "qbom:track",
+            "value": "in_scope"
+          },
+          {
+            "name": "qbom:identity_continuity",
+            "value": "unknown"
+          },
+          {
+            "name": "qbom:evidence_raw",
+            "value": "azurerm_cdn_frontdoor_custom_domain.api_eu tls.minimum_tls_version=TLS12"
+          },
+          {
+            "name": "qbom:file",
+            "value": "terraform/edge.tf"
+          },
+          {
+            "name": "qbom:line",
+            "value": "1"
+          },
+          {
+            "name": "qbom:exposure_hint",
+            "value": "untrusted"
+          },
+          {
+            "name": "qbom:exposure_provenance",
+            "value": "asset_fact:azure:azurerm_cdn_frontdoor_custom_domain"
+          },
+          {
+            "name": "qbom:provider",
+            "value": "azure"
+          },
+          {
+            "name": "qbom:resource_type",
+            "value": "azurerm_cdn_frontdoor_custom_domain"
+          },
+          {
+            "name": "qbom:policy_name",
+            "value": "TLS12"
+          },
+          {
+            "name": "qbom:wrap_via",
+            "value": "managed_edge_policy"
+          },
+          {
+            "name": "qbom:attributes_json",
+            "value": "{\"cnsa2_compliant\": false, \"policy_omitted\": false, \"pqc_supported\": false, \"tls_policy_attr\": \"tls.minimum_tls_version\"}"
+          }
+        ],
+        "type": "cryptographic-asset"
+      },
+      {
+        "bom-ref": "crypto:67ce5d021561184e",
+        "cryptoProperties": {
+          "algorithmProperties": {
+            "classicalSecurityLevel": 128,
+            "cryptoFunctions": [
+              "keyderive",
+              "encapsulate"
+            ],
+            "nistQuantumSecurityLevel": null,
+            "primitive": "key-agree"
+          },
+          "assetType": "algorithm"
+        },
+        "evidence": {
+          "occurrences": [
+            {
+              "line": 1,
+              "location": "k8s/ingress.yaml"
+            }
+          ]
+        },
+        "name": "P-256",
+        "properties": [
+          {
+            "name": "qbom:locator",
+            "value": "k8s/ingress.yaml#Ingress/payments/checkout-ingress.ssl-ecdh-curve[P-256]"
+          },
+          {
+            "name": "qbom:function",
+            "value": "key_exchange"
+          },
+          {
+            "name": "qbom:algorithm",
+            "value": "P-256"
+          },
+          {
+            "name": "qbom:protocol",
+            "value": "tls1.3"
+          },
+          {
+            "name": "qbom:scanner",
+            "value": "kubernetes"
+          },
+          {
+            "name": "qbom:category",
+            "value": "web_cloud"
+          },
+          {
+            "name": "qbom:track",
+            "value": "in_scope"
+          },
+          {
+            "name": "qbom:identity_continuity",
+            "value": "unknown"
+          },
+          {
+            "name": "qbom:evidence_raw",
+            "value": "Ingress payments/checkout-ingress ssl-ecdh-curve=X25519:P-256"
+          },
+          {
+            "name": "qbom:file",
+            "value": "k8s/ingress.yaml"
+          },
+          {
+            "name": "qbom:line",
+            "value": "1"
+          },
+          {
+            "name": "qbom:exposure_hint",
+            "value": "untrusted"
+          },
+          {
+            "name": "qbom:exposure_provenance",
+            "value": "asset_fact:k8s_ingress_tls"
+          },
+          {
+            "name": "qbom:wrap_via",
+            "value": "self_hosted_gateway"
+          }
+        ],
+        "type": "cryptographic-asset"
+      },
+      {
+        "bom-ref": "crypto:6f5596a8e3121f47",
+        "cryptoProperties": {
+          "assetType": "protocol",
+          "protocolProperties": {
+            "type": "tls",
+            "version": "1.2"
+          }
+        },
+        "evidence": {
+          "occurrences": [
+            {
+              "line": 1,
+              "location": "k8s/ingress.yaml"
+            }
+          ]
+        },
+        "name": "TLS-1.2",
+        "properties": [
+          {
+            "name": "qbom:locator",
+            "value": "k8s/ingress.yaml#Ingress/payments/checkout-ingress.ssl-protocols[TLSv1.2]"
+          },
+          {
+            "name": "qbom:function",
+            "value": "protocol"
+          },
+          {
+            "name": "qbom:algorithm",
+            "value": "TLS-1.2"
+          },
+          {
+            "name": "qbom:protocol",
+            "value": "tls1.2"
+          },
+          {
+            "name": "qbom:scanner",
+            "value": "kubernetes"
+          },
+          {
+            "name": "qbom:category",
+            "value": "web_cloud"
+          },
+          {
+            "name": "qbom:track",
+            "value": "in_scope"
+          },
+          {
+            "name": "qbom:identity_continuity",
+            "value": "unknown"
+          },
+          {
+            "name": "qbom:evidence_raw",
+            "value": "Ingress payments/checkout-ingress ssl-protocols=TLSv1.2 TLSv1.3"
+          },
+          {
+            "name": "qbom:file",
+            "value": "k8s/ingress.yaml"
+          },
+          {
+            "name": "qbom:line",
+            "value": "1"
+          },
+          {
+            "name": "qbom:exposure_hint",
+            "value": "untrusted"
+          },
+          {
+            "name": "qbom:exposure_provenance",
+            "value": "asset_fact:k8s_ingress_tls"
+          },
+          {
+            "name": "qbom:wrap_via",
+            "value": "self_hosted_gateway"
+          }
+        ],
+        "type": "cryptographic-asset"
+      },
+      {
+        "bom-ref": "crypto:73fb15940fb00623",
+        "cryptoProperties": {
+          "algorithmProperties": {
+            "classicalSecurityLevel": 128,
+            "cryptoFunctions": [
+              "keyderive",
+              "encapsulate"
+            ],
+            "nistQuantumSecurityLevel": null,
+            "primitive": "key-agree"
+          },
+          "assetType": "algorithm"
+        },
+        "evidence": {
+          "occurrences": [
+            {
+              "line": 1,
+              "location": "terraform/edge.tf"
+            }
+          ]
+        },
+        "name": "P-256",
+        "properties": [
+          {
+            "name": "qbom:locator",
+            "value": "terraform/edge.tf#aws_lb_listener.payments_https.kex[P-256]"
+          },
+          {
+            "name": "qbom:function",
+            "value": "key_exchange"
+          },
+          {
+            "name": "qbom:algorithm",
+            "value": "P-256"
+          },
+          {
+            "name": "qbom:protocol",
+            "value": "tls1.2"
+          },
+          {
+            "name": "qbom:scanner",
+            "value": "terraform"
+          },
+          {
+            "name": "qbom:category",
+            "value": "web_cloud"
+          },
+          {
+            "name": "qbom:track",
+            "value": "in_scope"
+          },
+          {
+            "name": "qbom:identity_continuity",
+            "value": "unknown"
+          },
+          {
+            "name": "qbom:evidence_raw",
+            "value": "aws_lb_listener.payments_https ssl_policy=ELBSecurityPolicy-2016-08 (provider default)"
+          },
+          {
+            "name": "qbom:file",
+            "value": "terraform/edge.tf"
+          },
+          {
+            "name": "qbom:line",
+            "value": "1"
+          },
+          {
+            "name": "qbom:exposure_hint",
+            "value": "untrusted"
+          },
+          {
+            "name": "qbom:exposure_provenance",
+            "value": "asset_fact:aws:aws_lb_listener"
+          },
+          {
+            "name": "qbom:provider",
+            "value": "aws"
+          },
+          {
+            "name": "qbom:resource_type",
+            "value": "aws_lb_listener"
+          },
+          {
+            "name": "qbom:policy_name",
+            "value": "ELBSecurityPolicy-2016-08"
+          },
+          {
+            "name": "qbom:wrap_via",
+            "value": "managed_edge_policy"
+          },
+          {
+            "name": "qbom:attributes_json",
+            "value": "{\"cnsa2_compliant\": false, \"policy_omitted\": true, \"pqc_supported\": false, \"tls_policy_attr\": \"ssl_policy\"}"
+          }
+        ],
+        "type": "cryptographic-asset"
+      },
+      {
+        "bom-ref": "crypto:7d4b7b4be375f575",
+        "cryptoProperties": {
+          "algorithmProperties": {
+            "classicalSecurityLevel": 128,
+            "cryptoFunctions": [
+              "keyderive",
+              "encapsulate"
+            ],
+            "nistQuantumSecurityLevel": null,
+            "primitive": "key-agree"
+          },
+          "assetType": "algorithm"
+        },
+        "evidence": {
+          "occurrences": [
+            {
+              "line": 8,
+              "location": "nginx/edge.conf"
+            }
+          ]
+        },
+        "name": "X25519",
+        "properties": [
+          {
+            "name": "qbom:locator",
+            "value": "nginx/edge.conf#server[payments.example.com].ssl_ecdh_curve[X25519]"
+          },
+          {
+            "name": "qbom:function",
+            "value": "key_exchange"
+          },
+          {
+            "name": "qbom:algorithm",
+            "value": "X25519"
+          },
+          {
+            "name": "qbom:protocol",
+            "value": "tls1.3"
+          },
+          {
+            "name": "qbom:scanner",
+            "value": "nginx"
+          },
+          {
+            "name": "qbom:category",
+            "value": "web_cloud"
+          },
+          {
+            "name": "qbom:track",
+            "value": "in_scope"
+          },
+          {
+            "name": "qbom:identity_continuity",
+            "value": "unknown"
+          },
+          {
+            "name": "qbom:evidence_raw",
+            "value": "ssl_ecdh_curve X25519:prime256v1;"
+          },
+          {
+            "name": "qbom:file",
+            "value": "nginx/edge.conf"
+          },
+          {
+            "name": "qbom:line",
+            "value": "8"
+          },
+          {
+            "name": "qbom:wrap_via",
+            "value": "self_hosted_gateway"
+          }
+        ],
+        "type": "cryptographic-asset"
+      },
+      {
+        "bom-ref": "crypto:8db503f712fc0dd9",
+        "cryptoProperties": {
+          "algorithmProperties": {
+            "classicalSecurityLevel": 384,
+            "cryptoFunctions": [
+              "digest"
+            ],
+            "nistQuantumSecurityLevel": 3,
+            "primitive": "hash"
+          },
+          "assetType": "algorithm"
+        },
+        "evidence": {
+          "occurrences": [
+            {
+              "line": 4,
+              "location": "ipsec/swanctl.conf"
+            }
+          ]
+        },
+        "name": "SHA-384",
+        "properties": [
+          {
+            "name": "qbom:locator",
+            "value": "ipsec/swanctl.conf#conn[wan-legacy].ike_hash[sha384]"
+          },
+          {
+            "name": "qbom:function",
+            "value": "hash"
+          },
+          {
+            "name": "qbom:algorithm",
+            "value": "SHA-384"
+          },
+          {
+            "name": "qbom:protocol",
+            "value": "ikev2"
+          },
+          {
+            "name": "qbom:scanner",
+            "value": "ipsec"
+          },
+          {
+            "name": "qbom:category",
+            "value": "networking_vpn"
+          },
+          {
+            "name": "qbom:track",
+            "value": "in_scope"
+          },
+          {
+            "name": "qbom:identity_continuity",
+            "value": "unknown"
+          },
+          {
+            "name": "qbom:evidence_raw",
+            "value": "proposals = aes256gcm16-sha384-ecp384"
+          },
+          {
+            "name": "qbom:file",
+            "value": "ipsec/swanctl.conf"
+          },
+          {
+            "name": "qbom:line",
+            "value": "4"
+          },
+          {
+            "name": "qbom:attributes_json",
+            "value": "{\"fragmentation\": true}"
+          }
+        ],
+        "type": "cryptographic-asset"
+      },
+      {
+        "bom-ref": "crypto:90fe2bb9e4dc2a6e",
+        "cryptoProperties": {
+          "assetType": "protocol",
+          "protocolProperties": {
+            "type": "tls",
+            "version": "1.2"
+          }
+        },
+        "evidence": {
+          "occurrences": [
+            {
+              "line": 7,
+              "location": "nginx/edge.conf"
+            }
+          ]
+        },
+        "name": "TLS-1.2",
+        "properties": [
+          {
+            "name": "qbom:locator",
+            "value": "nginx/edge.conf#server[payments.example.com].ssl_protocols[TLSv1.2]"
+          },
+          {
+            "name": "qbom:function",
+            "value": "protocol"
+          },
+          {
+            "name": "qbom:algorithm",
+            "value": "TLS-1.2"
+          },
+          {
+            "name": "qbom:protocol",
+            "value": "tls1.2"
+          },
+          {
+            "name": "qbom:scanner",
+            "value": "nginx"
+          },
+          {
+            "name": "qbom:category",
+            "value": "web_cloud"
+          },
+          {
+            "name": "qbom:track",
+            "value": "in_scope"
+          },
+          {
+            "name": "qbom:identity_continuity",
+            "value": "unknown"
+          },
+          {
+            "name": "qbom:evidence_raw",
+            "value": "ssl_protocols TLSv1.2 TLSv1.3;"
+          },
+          {
+            "name": "qbom:file",
+            "value": "nginx/edge.conf"
+          },
+          {
+            "name": "qbom:line",
+            "value": "7"
+          },
+          {
+            "name": "qbom:wrap_via",
+            "value": "self_hosted_gateway"
+          }
+        ],
+        "type": "cryptographic-asset"
+      },
+      {
+        "bom-ref": "crypto:a0ce4387785ce981",
+        "cryptoProperties": {
+          "algorithmProperties": {
+            "classicalSecurityLevel": 128,
+            "cryptoFunctions": [
+              "keyderive",
+              "encapsulate"
+            ],
+            "nistQuantumSecurityLevel": null,
+            "primitive": "key-agree"
+          },
+          "assetType": "algorithm"
+        },
+        "evidence": {
+          "occurrences": [
+            {
+              "line": 1,
+              "location": "terraform/edge.tf"
+            }
+          ]
+        },
+        "name": "X25519",
+        "properties": [
+          {
+            "name": "qbom:locator",
+            "value": "terraform/edge.tf#aws_cloudfront_distribution.portal.origin[onprem-origin].kex[X25519]"
+          },
+          {
+            "name": "qbom:function",
+            "value": "key_exchange"
+          },
+          {
+            "name": "qbom:algorithm",
+            "value": "X25519"
+          },
+          {
+            "name": "qbom:protocol",
+            "value": "tls1.2"
+          },
+          {
+            "name": "qbom:scanner",
+            "value": "terraform"
+          },
+          {
+            "name": "qbom:category",
+            "value": "web_cloud"
+          },
+          {
+            "name": "qbom:track",
+            "value": "in_scope"
+          },
+          {
+            "name": "qbom:identity_continuity",
+            "value": "unknown"
+          },
+          {
+            "name": "qbom:evidence_raw",
+            "value": "aws_cloudfront_distribution.portal origin[onprem-origin] edge->origin leg"
+          },
+          {
+            "name": "qbom:file",
+            "value": "terraform/edge.tf"
+          },
+          {
+            "name": "qbom:line",
+            "value": "1"
+          },
+          {
+            "name": "qbom:exposure_hint",
+            "value": "untrusted"
+          },
+          {
+            "name": "qbom:exposure_provenance",
+            "value": "asset_fact:aws:aws_cloudfront_distribution.origin_leg"
+          },
+          {
+            "name": "qbom:provider",
+            "value": "aws"
+          },
+          {
+            "name": "qbom:resource_type",
+            "value": "aws_cloudfront_distribution.origin"
+          },
+          {
+            "name": "qbom:policy_name",
+            "value": "Origin-TLS-1.2-Classical"
+          },
+          {
+            "name": "qbom:wrap_via",
+            "value": "self_hosted_gateway"
+          },
+          {
+            "name": "qbom:attributes_json",
+            "value": "{\"leg\": \"edge_to_origin\", \"origin_id\": \"onprem-origin\"}"
+          }
+        ],
+        "type": "cryptographic-asset"
+      },
+      {
+        "bom-ref": "crypto:a2d9b1d0d37696b5",
+        "cryptoProperties": {
+          "algorithmProperties": {
+            "classicalSecurityLevel": 128,
+            "cryptoFunctions": [
+              "keyderive",
+              "encapsulate"
+            ],
+            "nistQuantumSecurityLevel": 3,
+            "primitive": "kem"
+          },
+          "assetType": "algorithm"
+        },
+        "evidence": {
+          "occurrences": [
+            {
+              "line": 1,
+              "location": "terraform/edge.tf"
+            }
+          ]
+        },
+        "name": "X25519MLKEM768",
+        "properties": [
+          {
+            "name": "qbom:locator",
+            "value": "terraform/edge.tf#aws_cloudfront_distribution.portal.kex[X25519MLKEM768]"
+          },
+          {
+            "name": "qbom:function",
+            "value": "key_exchange"
+          },
+          {
+            "name": "qbom:algorithm",
+            "value": "X25519MLKEM768"
+          },
+          {
+            "name": "qbom:protocol",
+            "value": "tls1.3"
+          },
+          {
+            "name": "qbom:scanner",
+            "value": "terraform"
+          },
+          {
+            "name": "qbom:category",
+            "value": "web_cloud"
+          },
+          {
+            "name": "qbom:track",
+            "value": "in_scope"
+          },
+          {
+            "name": "qbom:identity_continuity",
+            "value": "unknown"
+          },
+          {
+            "name": "qbom:evidence_raw",
+            "value": "aws_cloudfront_distribution.portal viewer_certificate.minimum_protocol_version=CloudFront-Viewer-Default-PQ (provider default)"
+          },
+          {
+            "name": "qbom:file",
+            "value": "terraform/edge.tf"
+          },
+          {
+            "name": "qbom:line",
+            "value": "1"
+          },
+          {
+            "name": "qbom:exposure_hint",
+            "value": "untrusted"
+          },
+          {
+            "name": "qbom:exposure_provenance",
+            "value": "asset_fact:aws:aws_cloudfront_distribution"
+          },
+          {
+            "name": "qbom:provider",
+            "value": "aws"
+          },
+          {
+            "name": "qbom:resource_type",
+            "value": "aws_cloudfront_distribution"
+          },
+          {
+            "name": "qbom:policy_name",
+            "value": "CloudFront-Viewer-Default-PQ"
+          },
+          {
+            "name": "qbom:wrap_via",
+            "value": "managed_edge_policy"
+          },
+          {
+            "name": "qbom:attributes_json",
+            "value": "{\"cnsa2_compliant\": false, \"policy_omitted\": true, \"pqc_supported\": true, \"tls_policy_attr\": \"viewer_certificate.minimum_protocol_version\"}"
+          }
+        ],
+        "type": "cryptographic-asset"
+      },
+      {
+        "bom-ref": "crypto:b5aa20a688dbcc82",
+        "cryptoProperties": {
+          "assetType": "protocol",
+          "protocolProperties": {
+            "type": "tls",
+            "version": "1.2"
+          }
+        },
+        "evidence": {
+          "occurrences": [
+            {
+              "line": 1,
+              "location": "terraform/edge.tf"
+            }
+          ]
+        },
+        "name": "TLS-1.2",
+        "properties": [
+          {
+            "name": "qbom:locator",
+            "value": "terraform/edge.tf#aws_cloudfront_distribution.portal.min_protocol[tls1.2]"
+          },
+          {
+            "name": "qbom:function",
+            "value": "protocol"
+          },
+          {
+            "name": "qbom:algorithm",
+            "value": "TLS-1.2"
+          },
+          {
+            "name": "qbom:protocol",
+            "value": "tls1.2"
+          },
+          {
+            "name": "qbom:scanner",
+            "value": "terraform"
+          },
+          {
+            "name": "qbom:category",
+            "value": "web_cloud"
+          },
+          {
+            "name": "qbom:track",
+            "value": "in_scope"
+          },
+          {
+            "name": "qbom:identity_continuity",
+            "value": "unknown"
+          },
+          {
+            "name": "qbom:evidence_raw",
+            "value": "aws_cloudfront_distribution.portal viewer_certificate.minimum_protocol_version=CloudFront-Viewer-Default-PQ (provider default)"
+          },
+          {
+            "name": "qbom:file",
+            "value": "terraform/edge.tf"
+          },
+          {
+            "name": "qbom:line",
+            "value": "1"
+          },
+          {
+            "name": "qbom:exposure_hint",
+            "value": "untrusted"
+          },
+          {
+            "name": "qbom:exposure_provenance",
+            "value": "asset_fact:aws:aws_cloudfront_distribution"
+          },
+          {
+            "name": "qbom:provider",
+            "value": "aws"
+          },
+          {
+            "name": "qbom:resource_type",
+            "value": "aws_cloudfront_distribution"
+          },
+          {
+            "name": "qbom:policy_name",
+            "value": "CloudFront-Viewer-Default-PQ"
+          },
+          {
+            "name": "qbom:wrap_via",
+            "value": "managed_edge_policy"
+          },
+          {
+            "name": "qbom:attributes_json",
+            "value": "{\"cnsa2_compliant\": false, \"policy_omitted\": true, \"pqc_supported\": true, \"tls_policy_attr\": \"viewer_certificate.minimum_protocol_version\"}"
+          }
+        ],
+        "type": "cryptographic-asset"
+      },
+      {
+        "bom-ref": "crypto:bae401b29e93fec6",
+        "cryptoProperties": {
+          "algorithmProperties": {
+            "classicalSecurityLevel": 128,
+            "cryptoFunctions": [
+              "keyderive",
+              "encapsulate"
+            ],
+            "nistQuantumSecurityLevel": null,
+            "primitive": "key-agree"
+          },
+          "assetType": "algorithm"
+        },
+        "evidence": {
+          "occurrences": [
+            {
+              "line": 1,
+              "location": "terraform/edge.tf"
+            }
+          ]
+        },
+        "name": "X25519",
+        "properties": [
+          {
+            "name": "qbom:locator",
+            "value": "terraform/edge.tf#google_compute_ssl_policy.public_lb.kex[X25519]"
+          },
+          {
+            "name": "qbom:function",
+            "value": "key_exchange"
+          },
+          {
+            "name": "qbom:algorithm",
+            "value": "X25519"
+          },
+          {
+            "name": "qbom:protocol",
+            "value": "tls1.3"
+          },
+          {
+            "name": "qbom:scanner",
+            "value": "terraform"
+          },
+          {
+            "name": "qbom:category",
+            "value": "web_cloud"
+          },
+          {
+            "name": "qbom:track",
+            "value": "in_scope"
+          },
+          {
+            "name": "qbom:identity_continuity",
+            "value": "unknown"
+          },
+          {
+            "name": "qbom:evidence_raw",
+            "value": "google_compute_ssl_policy.public_lb profile=COMPATIBLE"
+          },
+          {
+            "name": "qbom:file",
+            "value": "terraform/edge.tf"
+          },
+          {
+            "name": "qbom:line",
+            "value": "1"
+          },
+          {
+            "name": "qbom:exposure_hint",
+            "value": "untrusted"
+          },
+          {
+            "name": "qbom:exposure_provenance",
+            "value": "asset_fact:gcp:google_compute_ssl_policy"
+          },
+          {
+            "name": "qbom:provider",
+            "value": "gcp"
+          },
+          {
+            "name": "qbom:resource_type",
+            "value": "google_compute_ssl_policy"
+          },
+          {
+            "name": "qbom:policy_name",
+            "value": "COMPATIBLE"
+          },
+          {
+            "name": "qbom:wrap_via",
+            "value": "managed_edge_policy"
+          },
+          {
+            "name": "qbom:attributes_json",
+            "value": "{\"cnsa2_compliant\": false, \"policy_omitted\": false, \"pqc_supported\": false, \"tls_policy_attr\": \"profile\"}"
+          }
+        ],
+        "type": "cryptographic-asset"
+      },
+      {
+        "bom-ref": "crypto:bc963cee893e4265",
+        "cryptoProperties": {
+          "algorithmProperties": {
+            "classicalSecurityLevel": 128,
+            "cryptoFunctions": [
+              "keyderive",
+              "encapsulate"
+            ],
+            "nistQuantumSecurityLevel": 3,
+            "primitive": "kem"
+          },
+          "assetType": "algorithm"
+        },
+        "evidence": {
+          "occurrences": [
+            {
+              "line": 1,
+              "location": "envoy/gateway.yaml"
+            }
+          ]
+        },
+        "name": "X25519MLKEM768",
+        "properties": [
+          {
+            "name": "qbom:locator",
+            "value": "envoy/gateway.yaml#static_resources.listeners[pqc_ingress].filter_chains[0].transport_socket.typed_config.ecdh_curves[X25519MLKEM768]"
+          },
+          {
+            "name": "qbom:function",
+            "value": "key_exchange"
+          },
+          {
+            "name": "qbom:algorithm",
+            "value": "X25519MLKEM768"
+          },
+          {
+            "name": "qbom:protocol",
+            "value": "tls1.3"
+          },
+          {
+            "name": "qbom:scanner",
+            "value": "envoy"
+          },
+          {
+            "name": "qbom:category",
+            "value": "web_cloud"
+          },
+          {
+            "name": "qbom:track",
+            "value": "in_scope"
+          },
+          {
+            "name": "qbom:identity_continuity",
+            "value": "propagated"
+          },
+          {
+            "name": "qbom:evidence_raw",
+            "value": "ecdh_curves: ['X25519MLKEM768']"
+          },
+          {
+            "name": "qbom:file",
+            "value": "envoy/gateway.yaml"
+          },
+          {
+            "name": "qbom:line",
+            "value": "1"
+          },
+          {
+            "name": "qbom:wrap_via",
+            "value": "self_hosted_gateway"
+          }
+        ],
+        "type": "cryptographic-asset"
+      },
+      {
+        "bom-ref": "crypto:cb0bf8493ee1d641",
+        "cryptoProperties": {
+          "assetType": "protocol",
+          "protocolProperties": {
+            "type": "tls",
+            "version": "1.3"
+          }
+        },
+        "evidence": {
+          "occurrences": [
+            {
+              "line": 1,
+              "location": "k8s/ingress.yaml"
+            }
+          ]
+        },
+        "name": "TLS-1.3",
+        "properties": [
+          {
+            "name": "qbom:locator",
+            "value": "k8s/ingress.yaml#Ingress/payments/checkout-ingress.ssl-protocols[TLSv1.3]"
+          },
+          {
+            "name": "qbom:function",
+            "value": "protocol"
+          },
+          {
+            "name": "qbom:algorithm",
+            "value": "TLS-1.3"
+          },
+          {
+            "name": "qbom:protocol",
+            "value": "tls1.3"
+          },
+          {
+            "name": "qbom:scanner",
+            "value": "kubernetes"
+          },
+          {
+            "name": "qbom:category",
+            "value": "web_cloud"
+          },
+          {
+            "name": "qbom:track",
+            "value": "in_scope"
+          },
+          {
+            "name": "qbom:identity_continuity",
+            "value": "unknown"
+          },
+          {
+            "name": "qbom:evidence_raw",
+            "value": "Ingress payments/checkout-ingress ssl-protocols=TLSv1.2 TLSv1.3"
+          },
+          {
+            "name": "qbom:file",
+            "value": "k8s/ingress.yaml"
+          },
+          {
+            "name": "qbom:line",
+            "value": "1"
+          },
+          {
+            "name": "qbom:exposure_hint",
+            "value": "untrusted"
+          },
+          {
+            "name": "qbom:exposure_provenance",
+            "value": "asset_fact:k8s_ingress_tls"
+          },
+          {
+            "name": "qbom:wrap_via",
+            "value": "self_hosted_gateway"
+          }
+        ],
+        "type": "cryptographic-asset"
+      },
+      {
+        "bom-ref": "crypto:cbf4c189b1136a58",
+        "cryptoProperties": {
+          "algorithmProperties": {
+            "classicalSecurityLevel": 128,
+            "cryptoFunctions": [
+              "keyderive",
+              "encapsulate"
+            ],
+            "nistQuantumSecurityLevel": null,
+            "primitive": "key-agree"
+          },
+          "assetType": "algorithm"
+        },
+        "evidence": {
+          "occurrences": [
+            {
+              "line": 1,
+              "location": "terraform/edge.tf"
+            }
+          ]
+        },
+        "name": "P-256",
+        "properties": [
+          {
+            "name": "qbom:locator",
+            "value": "terraform/edge.tf#azurerm_cdn_frontdoor_custom_domain.api_eu.kex[P-256]"
+          },
+          {
+            "name": "qbom:function",
+            "value": "key_exchange"
+          },
+          {
+            "name": "qbom:algorithm",
+            "value": "P-256"
+          },
+          {
+            "name": "qbom:protocol",
+            "value": "tls1.3"
+          },
+          {
+            "name": "qbom:scanner",
+            "value": "terraform"
+          },
+          {
+            "name": "qbom:category",
+            "value": "web_cloud"
+          },
+          {
+            "name": "qbom:track",
+            "value": "in_scope"
+          },
+          {
+            "name": "qbom:identity_continuity",
+            "value": "unknown"
+          },
+          {
+            "name": "qbom:evidence_raw",
+            "value": "azurerm_cdn_frontdoor_custom_domain.api_eu tls.minimum_tls_version=TLS12"
+          },
+          {
+            "name": "qbom:file",
+            "value": "terraform/edge.tf"
+          },
+          {
+            "name": "qbom:line",
+            "value": "1"
+          },
+          {
+            "name": "qbom:exposure_hint",
+            "value": "untrusted"
+          },
+          {
+            "name": "qbom:exposure_provenance",
+            "value": "asset_fact:azure:azurerm_cdn_frontdoor_custom_domain"
+          },
+          {
+            "name": "qbom:provider",
+            "value": "azure"
+          },
+          {
+            "name": "qbom:resource_type",
+            "value": "azurerm_cdn_frontdoor_custom_domain"
+          },
+          {
+            "name": "qbom:policy_name",
+            "value": "TLS12"
+          },
+          {
+            "name": "qbom:wrap_via",
+            "value": "managed_edge_policy"
+          },
+          {
+            "name": "qbom:attributes_json",
+            "value": "{\"cnsa2_compliant\": false, \"policy_omitted\": false, \"pqc_supported\": false, \"tls_policy_attr\": \"tls.minimum_tls_version\"}"
+          }
+        ],
+        "type": "cryptographic-asset"
+      },
+      {
+        "bom-ref": "crypto:da3f46c38b830b1e",
+        "cryptoProperties": {
+          "algorithmProperties": {
+            "classicalSecurityLevel": 192,
+            "cryptoFunctions": [
+              "keyderive",
+              "encapsulate"
+            ],
+            "nistQuantumSecurityLevel": null,
+            "primitive": "key-agree"
+          },
+          "assetType": "algorithm"
+        },
+        "evidence": {
+          "occurrences": [
+            {
+              "line": 1,
+              "location": "terraform/edge.tf"
+            }
+          ]
+        },
+        "name": "P-384",
+        "properties": [
+          {
+            "name": "qbom:locator",
+            "value": "terraform/edge.tf#aws_lb_listener.payments_https.kex[P-384]"
+          },
+          {
+            "name": "qbom:function",
+            "value": "key_exchange"
+          },
+          {
+            "name": "qbom:algorithm",
+            "value": "P-384"
+          },
+          {
+            "name": "qbom:protocol",
+            "value": "tls1.2"
+          },
+          {
+            "name": "qbom:scanner",
+            "value": "terraform"
+          },
+          {
+            "name": "qbom:category",
+            "value": "web_cloud"
+          },
+          {
+            "name": "qbom:track",
+            "value": "in_scope"
+          },
+          {
+            "name": "qbom:identity_continuity",
+            "value": "unknown"
+          },
+          {
+            "name": "qbom:evidence_raw",
+            "value": "aws_lb_listener.payments_https ssl_policy=ELBSecurityPolicy-2016-08 (provider default)"
+          },
+          {
+            "name": "qbom:file",
+            "value": "terraform/edge.tf"
+          },
+          {
+            "name": "qbom:line",
+            "value": "1"
+          },
+          {
+            "name": "qbom:exposure_hint",
+            "value": "untrusted"
+          },
+          {
+            "name": "qbom:exposure_provenance",
+            "value": "asset_fact:aws:aws_lb_listener"
+          },
+          {
+            "name": "qbom:provider",
+            "value": "aws"
+          },
+          {
+            "name": "qbom:resource_type",
+            "value": "aws_lb_listener"
+          },
+          {
+            "name": "qbom:policy_name",
+            "value": "ELBSecurityPolicy-2016-08"
+          },
+          {
+            "name": "qbom:wrap_via",
+            "value": "managed_edge_policy"
+          },
+          {
+            "name": "qbom:attributes_json",
+            "value": "{\"cnsa2_compliant\": false, \"policy_omitted\": true, \"pqc_supported\": false, \"tls_policy_attr\": \"ssl_policy\"}"
+          }
+        ],
+        "type": "cryptographic-asset"
+      },
+      {
+        "bom-ref": "crypto:e39e6dcb441686e6",
+        "cryptoProperties": {
+          "algorithmProperties": {
+            "classicalSecurityLevel": 128,
+            "cryptoFunctions": [
+              "keyderive",
+              "encapsulate"
+            ],
+            "nistQuantumSecurityLevel": null,
+            "primitive": "key-agree"
+          },
+          "assetType": "algorithm"
+        },
+        "evidence": {
+          "occurrences": [
+            {
+              "line": 1,
+              "location": "terraform/edge.tf"
+            }
+          ]
+        },
+        "name": "P-256",
+        "properties": [
+          {
+            "name": "qbom:locator",
+            "value": "terraform/edge.tf#google_compute_ssl_policy.public_lb.kex[P-256]"
+          },
+          {
+            "name": "qbom:function",
+            "value": "key_exchange"
+          },
+          {
+            "name": "qbom:algorithm",
+            "value": "P-256"
+          },
+          {
+            "name": "qbom:protocol",
+            "value": "tls1.3"
+          },
+          {
+            "name": "qbom:scanner",
+            "value": "terraform"
+          },
+          {
+            "name": "qbom:category",
+            "value": "web_cloud"
+          },
+          {
+            "name": "qbom:track",
+            "value": "in_scope"
+          },
+          {
+            "name": "qbom:identity_continuity",
+            "value": "unknown"
+          },
+          {
+            "name": "qbom:evidence_raw",
+            "value": "google_compute_ssl_policy.public_lb profile=COMPATIBLE"
+          },
+          {
+            "name": "qbom:file",
+            "value": "terraform/edge.tf"
+          },
+          {
+            "name": "qbom:line",
+            "value": "1"
+          },
+          {
+            "name": "qbom:exposure_hint",
+            "value": "untrusted"
+          },
+          {
+            "name": "qbom:exposure_provenance",
+            "value": "asset_fact:gcp:google_compute_ssl_policy"
+          },
+          {
+            "name": "qbom:provider",
+            "value": "gcp"
+          },
+          {
+            "name": "qbom:resource_type",
+            "value": "google_compute_ssl_policy"
+          },
+          {
+            "name": "qbom:policy_name",
+            "value": "COMPATIBLE"
+          },
+          {
+            "name": "qbom:wrap_via",
+            "value": "managed_edge_policy"
+          },
+          {
+            "name": "qbom:attributes_json",
+            "value": "{\"cnsa2_compliant\": false, \"policy_omitted\": false, \"pqc_supported\": false, \"tls_policy_attr\": \"profile\"}"
+          }
+        ],
+        "type": "cryptographic-asset"
+      },
+      {
+        "bom-ref": "crypto:e58db098b907b118",
+        "cryptoProperties": {
+          "algorithmProperties": {
+            "classicalSecurityLevel": 112,
+            "cryptoFunctions": [
+              "keyderive",
+              "encapsulate"
+            ],
+            "nistQuantumSecurityLevel": null,
+            "primitive": "pke"
+          },
+          "assetType": "algorithm"
+        },
+        "evidence": {
+          "occurrences": [
+            {
+              "line": 1,
+              "location": "terraform/edge.tf"
+            }
+          ]
+        },
+        "name": "RSA-2048",
+        "properties": [
+          {
+            "name": "qbom:locator",
+            "value": "terraform/edge.tf#google_compute_ssl_policy.public_lb.kex[RSA-2048]"
+          },
+          {
+            "name": "qbom:function",
+            "value": "key_exchange"
+          },
+          {
+            "name": "qbom:algorithm",
+            "value": "RSA-2048"
+          },
+          {
+            "name": "qbom:protocol",
+            "value": "tls1.3"
+          },
+          {
+            "name": "qbom:scanner",
+            "value": "terraform"
+          },
+          {
+            "name": "qbom:category",
+            "value": "web_cloud"
+          },
+          {
+            "name": "qbom:track",
+            "value": "in_scope"
+          },
+          {
+            "name": "qbom:identity_continuity",
+            "value": "unknown"
+          },
+          {
+            "name": "qbom:evidence_raw",
+            "value": "google_compute_ssl_policy.public_lb profile=COMPATIBLE"
+          },
+          {
+            "name": "qbom:file",
+            "value": "terraform/edge.tf"
+          },
+          {
+            "name": "qbom:line",
+            "value": "1"
+          },
+          {
+            "name": "qbom:exposure_hint",
+            "value": "untrusted"
+          },
+          {
+            "name": "qbom:exposure_provenance",
+            "value": "asset_fact:gcp:google_compute_ssl_policy"
+          },
+          {
+            "name": "qbom:provider",
+            "value": "gcp"
+          },
+          {
+            "name": "qbom:resource_type",
+            "value": "google_compute_ssl_policy"
+          },
+          {
+            "name": "qbom:policy_name",
+            "value": "COMPATIBLE"
+          },
+          {
+            "name": "qbom:wrap_via",
+            "value": "managed_edge_policy"
+          },
+          {
+            "name": "qbom:attributes_json",
+            "value": "{\"cnsa2_compliant\": false, \"policy_omitted\": false, \"pqc_supported\": false, \"tls_policy_attr\": \"profile\"}"
+          }
+        ],
+        "type": "cryptographic-asset"
+      },
+      {
+        "bom-ref": "crypto:f4397efb1025d20f",
+        "cryptoProperties": {
+          "assetType": "protocol",
+          "protocolProperties": {
+            "type": "tls",
+            "version": "1.3"
+          }
+        },
+        "evidence": {
+          "occurrences": [
+            {
+              "line": 1,
+              "location": "envoy/gateway.yaml"
+            }
+          ]
+        },
+        "name": "TLS-1.3",
+        "properties": [
+          {
+            "name": "qbom:locator",
+            "value": "envoy/gateway.yaml#static_resources.listeners[pqc_ingress].filter_chains[0].transport_socket.typed_config.tls_minimum_protocol_version"
+          },
+          {
+            "name": "qbom:function",
+            "value": "protocol"
+          },
+          {
+            "name": "qbom:algorithm",
+            "value": "TLS-1.3"
+          },
+          {
+            "name": "qbom:protocol",
+            "value": "tls1.3"
+          },
+          {
+            "name": "qbom:scanner",
+            "value": "envoy"
+          },
+          {
+            "name": "qbom:category",
+            "value": "web_cloud"
+          },
+          {
+            "name": "qbom:track",
+            "value": "in_scope"
+          },
+          {
+            "name": "qbom:identity_continuity",
+            "value": "propagated"
+          },
+          {
+            "name": "qbom:evidence_raw",
+            "value": "tls_minimum_protocol_version: TLSv1_3"
+          },
+          {
+            "name": "qbom:file",
+            "value": "envoy/gateway.yaml"
+          },
+          {
+            "name": "qbom:line",
+            "value": "1"
+          },
+          {
+            "name": "qbom:wrap_via",
+            "value": "self_hosted_gateway"
+          }
+        ],
+        "type": "cryptographic-asset"
+      },
+      {
+        "bom-ref": "crypto:f6aad7be0d4b774f",
+        "cryptoProperties": {
+          "algorithmProperties": {
+            "classicalSecurityLevel": 192,
+            "cryptoFunctions": [
+              "keyderive",
+              "encapsulate"
+            ],
+            "nistQuantumSecurityLevel": 5,
+            "primitive": "kem"
+          },
+          "assetType": "algorithm"
+        },
+        "evidence": {
+          "occurrences": [
+            {
+              "line": 9,
+              "location": "ipsec/swanctl.conf"
+            }
+          ]
+        },
+        "name": "SecP384r1MLKEM1024",
+        "properties": [
+          {
+            "name": "qbom:locator",
+            "value": "ipsec/swanctl.conf#conn[wan-pqc].ike_kex[ecp384-ke1_mlkem1024]"
+          },
+          {
+            "name": "qbom:function",
+            "value": "key_exchange"
+          },
+          {
+            "name": "qbom:algorithm",
+            "value": "SecP384r1MLKEM1024"
+          },
+          {
+            "name": "qbom:protocol",
+            "value": "ikev2"
+          },
+          {
+            "name": "qbom:scanner",
+            "value": "ipsec"
+          },
+          {
+            "name": "qbom:category",
+            "value": "networking_vpn"
+          },
+          {
+            "name": "qbom:track",
+            "value": "in_scope"
+          },
+          {
+            "name": "qbom:identity_continuity",
+            "value": "unknown"
+          },
+          {
+            "name": "qbom:evidence_raw",
+            "value": "proposals = aes256gcm16-sha384-ecp384-ke1_mlkem1024"
+          },
+          {
+            "name": "qbom:file",
+            "value": "ipsec/swanctl.conf"
+          },
+          {
+            "name": "qbom:line",
+            "value": "9"
+          },
+          {
+            "name": "qbom:wrap_via",
+            "value": "ipsec_tunnel"
+          },
+          {
+            "name": "qbom:attributes_json",
+            "value": "{\"fragmentation\": true, \"rfc9370\": true}"
+          }
+        ],
+        "type": "cryptographic-asset"
+      },
+      {
+        "bom-ref": "crypto:f81148eac0cc639d",
+        "cryptoProperties": {
+          "algorithmProperties": {
+            "classicalSecurityLevel": 128,
+            "cryptoFunctions": [
+              "keyderive",
+              "encapsulate"
+            ],
+            "nistQuantumSecurityLevel": null,
+            "primitive": "key-agree"
+          },
+          "assetType": "algorithm"
+        },
+        "evidence": {
+          "occurrences": [
+            {
+              "line": 1,
+              "location": "k8s/ingress.yaml"
+            }
+          ]
+        },
+        "name": "X25519",
+        "properties": [
+          {
+            "name": "qbom:locator",
+            "value": "k8s/ingress.yaml#Ingress/payments/checkout-ingress.ssl-ecdh-curve[X25519]"
+          },
+          {
+            "name": "qbom:function",
+            "value": "key_exchange"
+          },
+          {
+            "name": "qbom:algorithm",
+            "value": "X25519"
+          },
+          {
+            "name": "qbom:protocol",
+            "value": "tls1.3"
+          },
+          {
+            "name": "qbom:scanner",
+            "value": "kubernetes"
+          },
+          {
+            "name": "qbom:category",
+            "value": "web_cloud"
+          },
+          {
+            "name": "qbom:track",
+            "value": "in_scope"
+          },
+          {
+            "name": "qbom:identity_continuity",
+            "value": "unknown"
+          },
+          {
+            "name": "qbom:evidence_raw",
+            "value": "Ingress payments/checkout-ingress ssl-ecdh-curve=X25519:P-256"
+          },
+          {
+            "name": "qbom:file",
+            "value": "k8s/ingress.yaml"
+          },
+          {
+            "name": "qbom:line",
+            "value": "1"
+          },
+          {
+            "name": "qbom:exposure_hint",
+            "value": "untrusted"
+          },
+          {
+            "name": "qbom:exposure_provenance",
+            "value": "asset_fact:k8s_ingress_tls"
+          },
+          {
+            "name": "qbom:wrap_via",
+            "value": "self_hosted_gateway"
+          }
+        ],
+        "type": "cryptographic-asset"
+      },
+      {
+        "bom-ref": "crypto:fe3f0976903e57f5",
+        "cryptoProperties": {
+          "algorithmProperties": {
+            "classicalSecurityLevel": 128,
+            "cryptoFunctions": [
+              "keyderive",
+              "encapsulate"
+            ],
+            "nistQuantumSecurityLevel": null,
+            "primitive": "key-agree"
+          },
+          "assetType": "algorithm"
+        },
+        "evidence": {
+          "occurrences": [
+            {
+              "line": 1,
+              "location": "terraform/edge.tf"
+            }
+          ]
+        },
+        "name": "X25519",
+        "properties": [
+          {
+            "name": "qbom:locator",
+            "value": "terraform/edge.tf#azurerm_cdn_frontdoor_custom_domain.api_eu.kex[X25519]"
+          },
+          {
+            "name": "qbom:function",
+            "value": "key_exchange"
+          },
+          {
+            "name": "qbom:algorithm",
+            "value": "X25519"
+          },
+          {
+            "name": "qbom:protocol",
+            "value": "tls1.3"
+          },
+          {
+            "name": "qbom:scanner",
+            "value": "terraform"
+          },
+          {
+            "name": "qbom:category",
+            "value": "web_cloud"
+          },
+          {
+            "name": "qbom:track",
+            "value": "in_scope"
+          },
+          {
+            "name": "qbom:identity_continuity",
+            "value": "unknown"
+          },
+          {
+            "name": "qbom:evidence_raw",
+            "value": "azurerm_cdn_frontdoor_custom_domain.api_eu tls.minimum_tls_version=TLS12"
+          },
+          {
+            "name": "qbom:file",
+            "value": "terraform/edge.tf"
+          },
+          {
+            "name": "qbom:line",
+            "value": "1"
+          },
+          {
+            "name": "qbom:exposure_hint",
+            "value": "untrusted"
+          },
+          {
+            "name": "qbom:exposure_provenance",
+            "value": "asset_fact:azure:azurerm_cdn_frontdoor_custom_domain"
+          },
+          {
+            "name": "qbom:provider",
+            "value": "azure"
+          },
+          {
+            "name": "qbom:resource_type",
+            "value": "azurerm_cdn_frontdoor_custom_domain"
+          },
+          {
+            "name": "qbom:policy_name",
+            "value": "TLS12"
+          },
+          {
+            "name": "qbom:wrap_via",
+            "value": "managed_edge_policy"
+          },
+          {
+            "name": "qbom:attributes_json",
+            "value": "{\"cnsa2_compliant\": false, \"policy_omitted\": false, \"pqc_supported\": false, \"tls_policy_attr\": \"tls.minimum_tls_version\"}"
+          }
+        ],
+        "type": "cryptographic-asset"
+      }
+    ],
+    "metadata": {
+      "properties": [
+        {
+          "name": "qbom:partial",
+          "value": "false"
+        },
+        {
+          "name": "qbom:errors_json",
+          "value": "[]"
+        },
+        {
+          "name": "qbom:scanners_json",
+          "value": "[{\"capabilities\": [\"x509_pem\"], \"name\": \"certs\", \"version\": \"46.0.7\"}, {\"capabilities\": [\"tls_context_yaml\"], \"name\": \"envoy\", \"version\": \"1.0.0\"}, {\"capabilities\": [\"swanctl_conf\", \"ipsec_conf\", \"rfc9370_detection\"], \"name\": \"ipsec\", \"version\": \"1.0.0\"}, {\"capabilities\": [\"ingress\", \"gateway_api\", \"tls_workload_images\"], \"name\": \"kubernetes\", \"version\": \"1.0.0\"}, {\"capabilities\": [\"ssl_directives\"], \"name\": \"nginx\", \"version\": \"0.5.8\"}, {\"capabilities\": [\"hcl2\", \"plan_json\", \"provider_catalog_driven\"], \"name\": \"terraform\", \"version\": \"8.2.0\"}]"
+        }
+      ],
+      "timestamp": "2026-12-04T16:00:00+00:00",
+      "tools": {
+        "components": [
+          {
+            "name": "qwrap",
+            "type": "application",
+            "version": "0.1.0"
+          },
+          {
+            "name": "scanner:certs",
+            "type": "library",
+            "version": "46.0.7"
+          },
+          {
+            "name": "scanner:envoy",
+            "type": "library",
+            "version": "1.0.0"
+          },
+          {
+            "name": "scanner:ipsec",
+            "type": "library",
+            "version": "1.0.0"
+          },
+          {
+            "name": "scanner:kubernetes",
+            "type": "library",
+            "version": "1.0.0"
+          },
+          {
+            "name": "scanner:nginx",
+            "type": "library",
+            "version": "0.5.8"
+          },
+          {
+            "name": "scanner:terraform",
+            "type": "library",
+            "version": "8.2.0"
+          }
+        ]
+      }
+    },
+    "serialNumber": "urn:uuid:fc149876-55b8-52aa-bdae-c7cdd7739df6",
+    "specVersion": "1.7",
+    "version": 1
+  },
+  "metadata": {
+    "catalogs": [
+      {
+        "name": "algorithms",
+        "sha512": "41ce6fad4d7d46410defa2835ffc2a71b8234d4e204c999c9b50d8acbc4604ed396d27a32e12b728a16264d97b546d83a955b4e33283f9fe851f74f38b2b3ae6",
+        "version": "1.0.0"
+      },
+      {
+        "name": "cnsa_timeline",
+        "sha512": "493cc7d896fe09d2273e59b067c6934d4b716b047161a0ff215bbac936e793ee020899bd6efd4e66b1e94a67a2c4556a6d05ca986bc4bf73938e472ca9a1c005",
+        "version": "1.0.0"
+      },
+      {
+        "name": "provider:aws",
+        "sha512": "65c82b37484f9428f2ca3d554f75045cd0af50cfb2f015978a383efda867dcdb4575e03b7d5d66000cb7c17e03981779e9275fca00edcc975b5800b5cb92c530",
+        "version": "1.0.0"
+      },
+      {
+        "name": "provider:azure",
+        "sha512": "739c19f7fc73e0a467a72592c0a775c4c0d1b3dce379144121c833ea0c1c8026c83769ba48b4f9d6852eac8a9983ba146e483723cf46a7027966c375dc47454c",
+        "version": "1.0.0"
+      },
+      {
+        "name": "provider:gcp",
+        "sha512": "d3dbf52784010871b29e95f3670049270db4ab50944383c0d35a6b09348082a1f25f403a752a334ca83ccaf65534c9e1701e65daaac361b0ea2355e005c3123c",
+        "version": "1.0.0"
+      }
+    ],
+    "contentSha512": "39af67ca818d5395564706d6159648eef2fa6f3f66d7d9b807fa8a7a6319d61adfa4893d8ba0cb6cf7c077d463b3d97d6ebffe0fbc44ba1988cf9d543861422a",
+    "parameters": {
+      "clock": "2026-12-04",
+      "crqcEstimateDate": "2033-01-01",
+      "defaultMigrationYears": "2",
+      "defaultShelfLifeYears": "6",
+      "yearsToCrqc": "6.08"
+    },
+    "partial": false,
+    "ruleset": {
+      "sha512": "d5e1eca7982d40149c33d0455844714e2d302bd353c380e6e94e6c853d7a5e2d18053d65645c36b1a1169a07f926af7229b0097f3cb06ad99e8df450a47bf79d",
+      "version": "1.0.0"
+    },
+    "scanErrors": [],
+    "scanners": [
+      {
+        "capabilities": [
+          "x509_pem"
+        ],
+        "name": "certs",
+        "version": "46.0.7"
+      },
+      {
+        "capabilities": [
+          "tls_context_yaml"
+        ],
+        "name": "envoy",
+        "version": "1.0.0"
+      },
+      {
+        "capabilities": [
+          "swanctl_conf",
+          "ipsec_conf",
+          "rfc9370_detection"
+        ],
+        "name": "ipsec",
+        "version": "1.0.0"
+      },
+      {
+        "capabilities": [
+          "ingress",
+          "gateway_api",
+          "tls_workload_images"
+        ],
+        "name": "kubernetes",
+        "version": "1.0.0"
+      },
+      {
+        "capabilities": [
+          "ssl_directives"
+        ],
+        "name": "nginx",
+        "version": "0.5.8"
+      },
+      {
+        "capabilities": [
+          "hcl2",
+          "plan_json",
+          "provider_catalog_driven"
+        ],
+        "name": "terraform",
+        "version": "8.2.0"
+      }
+    ],
+    "tool": {
+      "name": "qwrap",
+      "version": "0.1.0"
+    }
+  },
+  "metrics": {
+    "assets": 30,
+    "byAction": {
+      "gateway_wrap": 21,
+      "none": 8
+    },
+    "byPriority": {
+      "critical": 21,
+      "high": 1,
+      "info": 8
+    },
+    "unclassified": 1
+  },
+  "qbomVersion": "1.0.0",
+  "tracks": [
+    {
+      "assetCount": 30,
+      "id": "in_scope",
+      "note": "TLS endpoints, service-to-service traffic, gateways, IaC and IPsec.",
+      "status": "in_scope"
+    },
+    {
+      "assetCount": 0,
+      "id": "signatures_pki",
+      "note": "Out of scope for gateway wrapper: migrate certificates, CAs and trust anchors separately.",
+      "status": "out_of_scope_separate_track"
+    },
+    {
+      "assetCount": 0,
+      "id": "firmware_hrot",
+      "note": "Out of scope / separate track: hardware roots of trust and firmware signing.",
+      "status": "out_of_scope_separate_track"
+    },
+    {
+      "assetCount": 0,
+      "id": "data_at_rest",
+      "note": "Out of scope / separate track: storage, backups and KMS envelope encryption.",
+      "status": "out_of_scope_separate_track"
+    },
+    {
+      "assetCount": 0,
+      "id": "code_crypto",
+      "note": "Out of scope / separate track: application-level crypto (extension point for CBOMkit).",
+      "status": "out_of_scope_separate_track"
+    },
+    {
+      "assetCount": 0,
+      "id": "inside_wrapper",
+      "note": "Out of scope for wrapper: internal traffic behind the encapsulation boundary.",
+      "status": "out_of_scope_separate_track"
+    }
+  ]
+}

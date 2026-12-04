@@ -1,0 +1,61 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "qwrap"
+dynamic = ["version"]
+description = "QWrap: deterministic Quantum-Risk BOM (QBOM) and NSA CNSA 2.0 PQC encapsulation CLI for CI/CD"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "click>=8.2,<9",
+    "cryptography>=43,<47",
+    "crossplane>=0.5.8,<1",
+    "jinja2>=3.1,<4",
+    "jsonschema>=4.23,<5",
+    "pydantic>=2.7,<3",
+    "python-hcl2>=4.3,<9",
+    "rich>=13,<15",
+    "ruamel.yaml>=0.18,<0.19",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.6", "mypy>=1.11"]
+
+[project.scripts]
+qwrap = "qwrap.cli.app:main"
+
+[tool.hatch.version]
+path = "qwrap/__init__.py"
+
+[tool.hatch.build.targets.wheel]
+packages = ["qwrap"]
+
+[tool.hatch.build.targets.wheel.force-include]
+"rules" = "qwrap/data/rules"
+"schemas" = "qwrap/data/schemas"
+"templates" = "qwrap/data/templates"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra --strict-markers"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "S", "SIM"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S101", "S603"]
+
+[tool.mypy]
+strict = true
+packages = ["qwrap"]
+plugins = ["pydantic.mypy"]
+
+[[tool.mypy.overrides]]
+module = ["crossplane", "crossplane.*", "hcl2", "hcl2.*", "jsonschema", "jsonschema.*"]
+ignore_missing_imports = true

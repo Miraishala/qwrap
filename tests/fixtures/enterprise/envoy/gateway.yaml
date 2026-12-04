@@ -1,0 +1,17 @@
+static_resources:
+  listeners:
+    - name: pqc_ingress
+      filter_chains:
+        - filters:
+            - name: envoy.filters.network.http_connection_manager
+              typed_config:
+                forward_client_cert_details: SANITIZE_SET
+          transport_socket:
+            name: envoy.transport_sockets.tls
+            typed_config:
+              common_tls_context:
+                tls_params:
+                  tls_minimum_protocol_version: TLSv1_3
+                  tls_maximum_protocol_version: TLSv1_3
+                  ecdh_curves:
+                    - X25519MLKEM768

@@ -1,0 +1,77 @@
+catalog: profiles
+version: "2.0.0"
+
+profiles:
+  cnsa2-hybrid:
+    description: "CNSA 2.0 aligned hybrid suite (ML-KEM-1024 + ML-DSA-87/P-384 + AES-256-GCM + SHA-512/SHA-384)."
+    tls_groups: ["SecP384r1MLKEM1024"]
+    tls_groups_fallback: ["SecP384r1MLKEM1024", "secp384r1"]
+    tls_ciphersuites: ["TLS_AES_256_GCM_SHA384"]
+    tls_sigalgs: ["mldsa87", "ecdsa_secp384r1_sha384"]
+    ike_proposal: "aes256gcm16-prfsha512-ecp384-ke1_mlkem1024"
+    esp_proposal: "aes256gcm16-sha512"
+    signature_algorithm: "ML-DSA-87"
+    hash_algorithm: "SHA-512"
+    firmware_signature_algorithms: ["LMS", "XMSS", "ML-DSA-87"]
+    cnsa2_compliant: true
+    compliance_note: >-
+      Full NSA CNSA 2.0 hybrid transition suite: ML-KEM-1024 (SecP384r1MLKEM1024),
+      ML-DSA-87 (with CNSA 1.0 ECDSA-P384 transition), AES-256-GCM, SHA-512/SHA-384,
+      and LMS/XMSS for firmware signing. Confirm with your authorizing official whether
+      your regime requires standalone ML-KEM-1024 + ML-DSA-87 (profile: cnsa2-pure).
+
+  commercial-hybrid:
+    description: "Commercial internet hybrid key exchange (X25519 + ML-KEM-768)."
+    tls_groups: ["X25519MLKEM768"]
+    tls_groups_fallback: ["X25519MLKEM768", "X25519"]
+    tls_ciphersuites: ["TLS_AES_256_GCM_SHA384", "TLS_CHACHA20_POLY1305_SHA256"]
+    tls_sigalgs: ["mldsa65", "ecdsa_secp256r1_sha256", "ed25519"]
+    ike_proposal: "aes256gcm16-prfsha384-x25519-ke1_mlkem768"
+    esp_proposal: "aes256gcm16-sha384"
+    signature_algorithm: "ECDSA-P256"
+    hash_algorithm: "SHA-384"
+    firmware_signature_algorithms: ["LMS", "XMSS", "ML-DSA-87"]
+    cnsa2_compliant: false
+    compliance_note: >-
+      Commercial hybrid mode (X25519MLKEM768, RFC 10024). Widest browser and cloud client
+      interoperability, but NOT CNSA 2.0 compliant because it uses ML-KEM-768 and allows
+      ChaCha20-SHA256. Switch to cnsa2-hybrid or cnsa2-pure for NSS/CNSA 2.0 workloads.
+
+  cnsa2-pure:
+    description: "Standalone NSA CNSA 2.0 suite (ML-KEM-1024 + ML-DSA-87 + AES-256-GCM + SHA-512/SHA-384 + LMS/XMSS)."
+    tls_groups: ["MLKEM1024"]
+    tls_groups_fallback: ["MLKEM1024"]
+    tls_ciphersuites: ["TLS_AES_256_GCM_SHA384"]
+    tls_sigalgs: ["mldsa87"]
+    ike_proposal: "aes256gcm16-prfsha512-ke1_mlkem1024"
+    esp_proposal: "aes256gcm16-sha512"
+    signature_algorithm: "ML-DSA-87"
+    hash_algorithm: "SHA-512"
+    firmware_signature_algorithms: ["LMS", "XMSS", "ML-DSA-87"]
+    cnsa2_compliant: true
+    compliance_note: >-
+      Pure NSA CNSA 2.0 mode: ML-KEM-1024 (FIPS 203), ML-DSA-87 (FIPS 204), AES-256-GCM
+      (FIPS 197), SHA-512/SHA-384 (FIPS 180-4), and LMS/XMSS (SP 800-208) for firmware.
+      Requires OpenSSL 3.5+ or equivalent PQC-native peers and ML-DSA-87 PKI certificates.
+
+capabilities:
+  nginx:
+    commercial-hybrid: { supported: true, note: "Requires NGINX built against OpenSSL 3.5+." }
+    cnsa2-hybrid: { supported: true, note: "Requires NGINX built against OpenSSL 3.5+." }
+    cnsa2-pure: { supported: true, note: "Requires NGINX built against OpenSSL 3.5+ and ML-DSA-87 certs." }
+  envoy:
+    commercial-hybrid: { supported: true, note: "Supported natively in Envoy 1.33+ (BoringSSL)." }
+    cnsa2-hybrid:
+      supported: false
+      note: "Standard Envoy BoringSSL builds do not expose SecP384r1MLKEM1024 reliably; use nginx (OpenSSL 3.5+) or a custom FIPS BoringSSL build."
+    cnsa2-pure:
+      supported: false
+      note: "Standard Envoy BoringSSL builds do not support standalone MLKEM1024 TLS groups; use nginx (OpenSSL 3.5+)."
+  strongswan:
+    commercial-hybrid: { supported: true, note: "Requires strongSwan 6.0+ with RFC 9370 multiple key exchanges." }
+    cnsa2-hybrid: { supported: true, note: "Requires strongSwan 6.0+ with RFC 9370 + IKE fragmentation." }
+    cnsa2-pure: { supported: true, note: "Requires strongSwan 6.0+ with ML-KEM-1024 plugin." }
+  kubernetes:
+    commercial-hybrid: { supported: true, note: "Hardened HA NGINX/OpenSSL 3.5+ gateway manifest." }
+    cnsa2-hybrid: { supported: true, note: "Hardened HA NGINX/OpenSSL 3.5+ gateway manifest." }
+    cnsa2-pure: { supported: true, note: "Hardened HA NGINX/OpenSSL 3.5+ gateway manifest." }

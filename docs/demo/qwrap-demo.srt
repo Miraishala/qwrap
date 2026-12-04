@@ -1,0 +1,27 @@
+1
+00:00:00,150 --> 00:00:05,350
+The Dec 2, 2026 NSA advisory accelerated PQC. Meet QWrap: full NSA CNSA 2.0 migration for CI/CD.
+
+2
+00:00:05,650 --> 00:00:12,850
+Like 6in4 tunneling: wrap untrusted WAN & cloud edges with ML-KEM-1024 + ML-DSA-87 + SHA-512 while legacy apps stay stable.
+
+3
+00:00:13,150 --> 00:00:22,350
+One CLI scans multi-cloud Terraform, K8s, NGINX, Envoy & IPsec — scores Mosca risk & flags weak hashes like SHA-256.
+
+4
+00:00:22,650 --> 00:00:30,350
+Same input = byte-identical SHA-512 (FIPS 180-4). Baseline mode blocks only NEW regressions — drop into CI today.
+
+5
+00:00:30,650 --> 00:00:39,350
+Generates hardened HA gateways (ML-KEM-1024 + ML-DSA-87 + AES-256 + SHA-512) & 1-line cloud diffs. Never auto-applies.
+
+6
+00:00:39,650 --> 00:00:46,850
+Verifies downgrade rejection & 1280B MTU — and honestly flags ML-DSA-87 PKI, LMS/XMSS firmware & AES-256 at-rest.
+
+7
+00:00:47,150 --> 00:00:52,350
+Practical, auditable NSA CNSA 2.0 migration with zero LLMs. Built for AppSec, Cloud, Network & Platform teams.

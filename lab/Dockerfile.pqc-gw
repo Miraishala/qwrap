@@ -1,0 +1,11 @@
+# Debian trixie ships OpenSSL 3.5+ with native ML-KEM / ML-DSA support.
+FROM debian:trixie-slim
+
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends nginx openssl ca-certificates \
+    && rm -rf /var/lib/apt/lists/* \
+    && useradd -u 10001 -r -s /usr/sbin/nologin qbomgw
+
+USER 10001
+EXPOSE 8443
+CMD ["nginx", "-g", "daemon off;", "-c", "/etc/nginx/pqc-gw.conf"]

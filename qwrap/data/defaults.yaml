@@ -1,0 +1,27 @@
+# Operational defaults packaged with qbom; overridden by qbom.yaml, then by CLI flags.
+# Organisation-specific risk inputs (CRQC date, shelf life, migration time) are
+# deliberately absent: they must be set explicitly in qbom.yaml (see docs/qbom.example.yaml).
+gate:
+  fail_on: high
+  enforce_sunset: true
+scoring:
+  # Ordered highest-to-lowest; first matching band assigns asset priority.
+  bands:
+    - priority: critical
+      min_margin_years: 0
+      exposures: [untrusted]
+      quantum_statuses: [shor_broken]
+    - priority: high
+      min_margin_years: 0
+      quantum_statuses: [shor_broken]
+    - priority: high
+      exposures: [untrusted]
+      quantum_statuses: [shor_broken]
+    - priority: medium
+      quantum_statuses: [shor_broken, grover_weakened]
+    - priority: info
+      quantum_statuses: [safe]
+limits:
+  max_file_bytes: 5242880
+  max_files: 20000
+  timeout_seconds: 10

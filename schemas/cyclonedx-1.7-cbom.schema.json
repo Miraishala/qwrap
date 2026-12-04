@@ -1,0 +1,94 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://qbom.dev/schemas/cyclonedx-1.7-cbom.schema.json",
+  "title": "CycloneDX 1.7 Cryptographic Bill of Materials (CBOM) subset",
+  "type": "object",
+  "required": ["bomFormat", "specVersion", "serialNumber", "version", "metadata", "components"],
+  "properties": {
+    "bomFormat": { "const": "CycloneDX" },
+    "specVersion": { "const": "1.7" },
+    "serialNumber": { "type": "string", "pattern": "^urn:uuid:[0-9a-f-]{36}$" },
+    "version": { "type": "integer", "minimum": 1 },
+    "metadata": {
+      "type": "object",
+      "required": ["timestamp", "tools"],
+      "properties": {
+        "timestamp": { "type": "string" },
+        "tools": {
+          "type": "object",
+          "required": ["components"],
+          "properties": {
+            "components": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": ["type", "name", "version"],
+                "properties": {
+                  "type": { "type": "string" },
+                  "name": { "type": "string" },
+                  "version": { "type": "string" }
+                }
+              }
+            }
+          }
+        },
+        "properties": { "$ref": "#/$defs/propertyList" }
+      }
+    },
+    "components": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["type", "bom-ref", "name", "cryptoProperties"],
+        "properties": {
+          "type": { "const": "cryptographic-asset" },
+          "bom-ref": { "type": "string", "minLength": 1 },
+          "name": { "type": "string", "minLength": 1 },
+          "cryptoProperties": {
+            "type": "object",
+            "required": ["assetType"],
+            "properties": {
+              "assetType": {
+                "enum": ["algorithm", "certificate", "protocol", "related-crypto-material"]
+              },
+              "algorithmProperties": {
+                "type": "object",
+                "properties": {
+                  "primitive": { "type": "string" },
+                  "classicalSecurityLevel": { "type": ["integer", "null"] },
+                  "nistQuantumSecurityLevel": { "type": ["integer", "null"] },
+                  "cryptoFunctions": {
+                    "type": "array",
+                    "items": { "type": "string" }
+                  }
+                }
+              },
+              "protocolProperties": {
+                "type": "object",
+                "properties": {
+                  "type": { "type": "string" },
+                  "version": { "type": "string" }
+                }
+              }
+            }
+          },
+          "evidence": { "type": "object" },
+          "properties": { "$ref": "#/$defs/propertyList" }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "propertyList": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name", "value"],
+        "properties": {
+          "name": { "type": "string" },
+          "value": { "type": "string" }
+        }
+      }
+    }
+  }
+}

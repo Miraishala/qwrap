@@ -1,0 +1,6 @@
+CONNECTION ESTABLISHED
+Protocol version: TLSv1.3
+Protocol  : TLSv1.3
+Cipher    : TLS_AES_256_GCM_SHA384
+Server Temp Key: X25519, 253 bits
+Peer signature type: rsa_pss_rsae_sha256

@@ -1,0 +1,163 @@
+ruleset:
+  version: "1.0.0"
+  description: "Starter pack for TLS, managed cloud edges, IPsec/IKEv2 and signature tracks."
+
+rules:
+  - id: QBOM-EDGE-001
+    title: "Shor-broken key exchange on a managed cloud edge"
+    when:
+      all:
+        - { field: function, op: eq, value: key_exchange }
+        - { field: quantum_status, op: eq, value: shor_broken }
+        - { field: exposure, op: eq, value: untrusted }
+        - { field: wrap_via, op: eq, value: managed_edge_policy }
+    action: gateway_wrap
+    wrap_via: managed_edge_policy
+    priority: 120
+    rationale: "The trust boundary is already a managed edge that supports a post-quantum TLS policy; switching the IaC policy protects client-to-edge traffic immediately with minimal blast radius."
+    alternatives:
+      self_hosted_gateway: "Avoid deploying an extra proxy tier when the managed edge natively supports hybrid ML-KEM."
+      native_pqc: "Backends can migrate to native PQC incrementally after the public boundary is protected."
+    sources: [NSA-PP-26-4956, NSA-CNSA2, NIST-FIPS-203]
+
+  - id: QBOM-IPSEC-001
+    title: "Shor-broken IKEv2 key exchange across an untrusted link"
+    when:
+      all:
+        - { field: protocol, op: eq, value: ikev2 }
+        - { field: function, op: eq, value: key_exchange }
+        - { field: quantum_status, op: eq, value: shor_broken }
+        - { field: exposure, op: eq, value: untrusted }
+    action: gateway_wrap
+    wrap_via: ipsec_tunnel
+    priority: 115
+    rationale: "Classical Diffie-Hellman/ECDH IKEv2 tunnels over WAN/inter-DC links are exposed to harvest-now-decrypt-later; upgrade peers to IKEv2 multiple key exchanges (RFC 9370) with ML-KEM-1024 and enable IKE fragmentation."
+    alternatives:
+      native_pqc: "Application workloads behind the VPN stay untouched while the tunnel encapsulates traffic."
+    sources: [NSA-CNSA2, IETF-RFC-9370, NSA-PP-26-4956]
+
+  - id: QBOM-TLS-001
+    title: "Shor-broken TLS key exchange carrying long-lived data over an untrusted link"
+    when:
+      all:
+        - { field: protocol, op: in, value: [tls1.0, tls1.1, tls1.2, tls1.3] }
+        - { field: function, op: eq, value: key_exchange }
+        - { field: quantum_status, op: eq, value: shor_broken }
+        - { field: exposure, op: eq, value: untrusted }
+        - { field: shelf_life_years, op: gt, value: 5 }
+    action: gateway_wrap
+    wrap_via: self_hosted_gateway
+    priority: 110
+    rationale: "Long-lived data crossing an untrusted boundary is immediately vulnerable to harvest-now-decrypt-later; terminate hybrid ML-KEM at an encapsulation gateway while keeping internal services stable."
+    alternatives:
+      native_pqc: "Higher coordination cost across legacy runtimes; schedule native PQC migration before the gateway sunset date."
+      library_upgrade: "Appropriate once the boundary is protected or for shorter shelf-life data."
+    sources: [NSA-PP-26-4956, NSA-CNSA2, NIST-IR-8547]
+
+  - id: QBOM-SIG-001
+    title: "Shor-broken certificate or handshake signature algorithm"
+    when:
+      all:
+        - { field: function, op: eq, value: authentication }
+        - { field: quantum_status, op: eq, value: shor_broken }
+    action: signature_track
+    priority: 110
+    rationale: "Gateway key-exchange encapsulation does NOT protect digital signatures, PKI hierarchies or trust anchors; route to the NSA CNSA 2.0 ML-DSA-87 (general/PKI) or LMS/XMSS (software & firmware signing) migration track."
+    alternatives:
+      gateway_wrap: "Wrapping key exchange does not replace certificate trust anchors or code/firmware signatures."
+    sources: [NSA-PP-26-4956, NSA-CNSA2, NIST-FIPS-204, NIST-SP-800-208]
+
+  - id: QBOM-TLS-004
+    title: "Legacy TLS protocol (< 1.3) enabled on an untrusted boundary"
+    when:
+      all:
+        - { field: protocol, op: in, value: [tls1.0, tls1.1, tls1.2] }
+        - { field: function, op: eq, value: protocol }
+        - { field: exposure, op: eq, value: untrusted }
+    action: gateway_wrap
+    priority: 105
+    rationale: "TLS 1.2 and earlier cannot negotiate standard ML-KEM hybrid key exchange and allow downgrade attacks; terminate TLS 1.3 with PQC at the boundary."
+    alternatives:
+      library_upgrade: "Disable TLS <= 1.2 directly on the origin if the runtime already supports TLS 1.3 and PQC groups."
+    sources: [NSA-PP-26-4956, NIST-IR-8547, CISA-PQC-ROADMAP]
+
+  - id: QBOM-TLS-002
+    title: "Shor-broken TLS key exchange on an untrusted link with <= 5y shelf life"
+    when:
+      all:
+        - { field: protocol, op: in, value: [tls1.0, tls1.1, tls1.2, tls1.3] }
+        - { field: function, op: eq, value: key_exchange }
+        - { field: quantum_status, op: eq, value: shor_broken }
+        - { field: exposure, op: eq, value: untrusted }
+        - { field: shelf_life_years, op: lte, value: 5 }
+    action: library_upgrade
+    priority: 95
+    rationale: "Short-lived data over an untrusted link can move directly via TLS library/proxy upgrade (OpenSSL 3.5+ / BoringSSL) without adding a dedicated encapsulation hop."
+    alternatives:
+      gateway_wrap: "Reserved for long-lived data or workloads blocked from direct library upgrades."
+    sources: [NIST-IR-8547, CISA-PQC-ROADMAP]
+
+  - id: QBOM-TLS-003
+    title: "Shor-broken TLS key exchange inside a trusted segment"
+    when:
+      all:
+        - { field: protocol, op: in, value: [tls1.0, tls1.1, tls1.2, tls1.3] }
+        - { field: function, op: eq, value: key_exchange }
+        - { field: quantum_status, op: eq, value: shor_broken }
+        - { field: exposure, op: eq, value: trusted }
+    action: native_pqc
+    priority: 80
+    rationale: "Do not deploy gateways inside trusted segments; plan gradual per-workload migration to native PQC after external trust boundaries are encapsulated."
+    alternatives:
+      gateway_wrap: "Placing gateways everywhere adds operational SPOF without addressing the highest HNDL risk."
+    sources: [NSA-CNSA2, CISA-PQC-ROADMAP]
+
+  - id: QBOM-TLS-005
+    title: "Legacy TLS protocol (< 1.3) on a trusted internal segment"
+    when:
+      all:
+        - { field: protocol, op: in, value: [tls1.0, tls1.1, tls1.2] }
+        - { field: function, op: eq, value: protocol }
+        - { field: exposure, op: eq, value: trusted }
+    action: library_upgrade
+    priority: 75
+    rationale: "Upgrade internal TLS stacks to TLS 1.3 as a prerequisite for native post-quantum key exchange."
+    alternatives:
+      gateway_wrap: "Unnecessary on a trusted internal network."
+    sources: [NSA-PP-26-4956, NIST-IR-8547]
+
+  - id: QBOM-SYM-001
+    title: "Grover-weakened 128-bit symmetric cipher"
+    when:
+      all:
+        - { field: function, op: eq, value: symmetric }
+        - { field: quantum_status, op: eq, value: grover_weakened }
+    action: library_upgrade
+    priority: 70
+    rationale: "CNSA 2.0 requires 256-bit symmetric encryption (AES-256-GCM, FIPS 197) to maintain a post-quantum security margin against Grover's algorithm."
+    alternatives:
+      gateway_wrap: "Prefer cipher-suite configuration update directly on the endpoint or gateway."
+    sources: [NSA-CNSA2, NIST-FIPS-197]
+
+  - id: QBOM-HASH-001
+    title: "Non-CNSA 2.0 cryptographic hash algorithm (MD5, SHA-1 or SHA-256)"
+    when:
+      all:
+        - { field: function, op: eq, value: hash }
+        - { field: cnsa2_approved, op: eq, value: false }
+    action: library_upgrade
+    priority: 65
+    rationale: "NSA CNSA 2.0 requires SHA-384 or SHA-512 (FIPS 180-4) for cryptographic hashing and PRF/integrity protection; SHA-256 and legacy hashes do not meet CNSA 2.0 quantum security margins."
+    alternatives:
+      gateway_wrap: "Update TLS cipher suites (TLS_AES_256_GCM_SHA384), IKEv2 PRF/integrity proposals (prfsha512/sha512), and integrity pipelines directly to SHA-512 or SHA-384."
+    sources: [NSA-CNSA2, NIST-FIPS-180-4]
+
+  - id: QBOM-SAFE-001
+    title: "Asset already uses a quantum-safe algorithm or protocol"
+    when:
+      all:
+        - { field: quantum_status, op: eq, value: safe }
+    action: none
+    priority: 50
+    rationale: "No migration action required for this cryptographic function; continue monitoring for full NSA CNSA 2.0 parameter compliance (ML-KEM-1024, ML-DSA-87, LMS/XMSS, AES-256-GCM, SHA-384/SHA-512)."
+    sources: [NSA-CNSA2, NIST-FIPS-203, NIST-FIPS-204, NIST-FIPS-180-4]

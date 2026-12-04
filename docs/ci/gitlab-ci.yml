@@ -1,0 +1,35 @@
+# GitLab CI snippet for QWrap (qwrap)
+# Include or paste into .gitlab-ci.yml
+qwrap_gate:
+  stage: test
+  image:
+    name: ghcr.io/miraishala/qwrap:0.1.0
+    entrypoint: [""]
+  script:
+    - |
+      set +e
+      qwrap run . \
+        --config qwrap.yaml \
+        --baseline .qwrap-baseline.json \
+        --offline \
+        --format junit \
+        --output qwrap-junit.xml
+      GATE_RC=$?
+      qwrap run . \
+        --config qwrap.yaml \
+        --offline \
+        --format json \
+        --output qwrap.qbom.json || true
+      qwrap run . \
+        --config qwrap.yaml \
+        --offline \
+        --format markdown \
+        --output qwrap-summary.md || true
+      exit $GATE_RC
+  artifacts:
+    when: always
+    reports:
+      junit: qwrap-junit.xml
+    paths:
+      - qwrap.qbom.json
+      - qwrap-summary.md

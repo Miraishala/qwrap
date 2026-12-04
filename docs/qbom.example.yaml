@@ -1,0 +1,45 @@
+# Example qbom.yaml: copy to your repository root as qbom.yaml and adjust.
+# Validated by tests/test_config.py so this file never drifts from the schema.
+
+targets:
+  - infra/                     # repo or config directory
+  - api.example.com:443        # TLS endpoint (skipped with exit 3 under --offline)
+
+exclude:
+  - "**/node_modules/**"
+  - "**/.terraform/**"
+
+boundaries:
+  untrusted_hosts: ["*.example.com:*", "*.pay.example.com:*"]
+  untrusted_paths: ["infra/edge/**", "infra/wan/**", "infra/ipsec/**"]
+  trusted_paths: ["infra/internal/**"]
+
+gate:
+  fail_on: high                # critical | high | medium | any
+  max_unclassified: 0          # fail if any asset matches no rule (optional)
+
+# Mosca inputs: organisation-specific planning values, recorded in every QBOM.
+risk:
+  crqc_estimate_date: 2035-01-01   # Z: your planning estimate for a CRQC; cite your source internally
+  shelf_life_years: 5              # X default when no owner rule sets it
+  migration_years: 2               # Y when an asset has no blockers
+  blocker_migration_years:         # Y per blocker; the largest applicable value is used
+    protocol: 3
+    vendor: 4
+    hardware: 7
+    non_updatable: 10
+
+owners:
+  - match: ["infra/payments/**", "*.pay.example.com:*"]
+    team: payments
+    shelf_life_years: 10
+  - match: ["infra/**"]
+    team: platform
+
+limits:
+  max_file_bytes: 5242880
+  max_files: 20000
+  timeout_seconds: 10
+
+audit:
+  path: qbom-audit.jsonl

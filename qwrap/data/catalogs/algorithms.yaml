@@ -1,0 +1,476 @@
+catalog: algorithms
+version: "1.0.0"
+algorithms:
+  # Classical asymmetric / key exchange (Shor-broken)
+  RSA-1024:
+    aliases: ["rsa1024", "RSA_1024"]
+    family: RSA
+    function: key_exchange
+    quantum_status: shor_broken
+    classical_bits: 80
+    nist_category: null
+    cnsa2_approved: false
+    hybrid: false
+    cyclonedx_primitive: pke
+  RSA-2048:
+    aliases: ["rsa2048", "RSA_2048", "RSA", "rsaEncryption"]
+    family: RSA
+    function: key_exchange
+    quantum_status: shor_broken
+    classical_bits: 112
+    nist_category: null
+    cnsa2_approved: false
+    hybrid: false
+    cyclonedx_primitive: pke
+  RSA-3072:
+    aliases: ["rsa3072", "RSA_3072"]
+    family: RSA
+    function: key_exchange
+    quantum_status: shor_broken
+    classical_bits: 128
+    nist_category: null
+    cnsa2_approved: false
+    hybrid: false
+    cyclonedx_primitive: pke
+  RSA-4096:
+    aliases: ["rsa4096", "RSA_4096"]
+    family: RSA
+    function: key_exchange
+    quantum_status: shor_broken
+    classical_bits: 152
+    nist_category: null
+    cnsa2_approved: false
+    hybrid: false
+    cyclonedx_primitive: pke
+  X25519:
+    aliases: ["x25519", "X25519_253", "curve25519"]
+    family: ECDH
+    function: key_exchange
+    quantum_status: shor_broken
+    classical_bits: 128
+    nist_category: null
+    cnsa2_approved: false
+    hybrid: false
+    cyclonedx_primitive: key-agree
+  X448:
+    aliases: ["x448", "curve448"]
+    family: ECDH
+    function: key_exchange
+    quantum_status: shor_broken
+    classical_bits: 224
+    nist_category: null
+    cnsa2_approved: false
+    hybrid: false
+    cyclonedx_primitive: key-agree
+  P-256:
+    aliases: ["secp256r1", "prime256v1", "ecp256", "NIST-P256", "P256"]
+    family: ECDH
+    function: key_exchange
+    quantum_status: shor_broken
+    classical_bits: 128
+    nist_category: null
+    cnsa2_approved: false
+    hybrid: false
+    cyclonedx_primitive: key-agree
+  P-384:
+    aliases: ["secp384r1", "ecp384", "NIST-P384", "P384"]
+    family: ECDH
+    function: key_exchange
+    quantum_status: shor_broken
+    classical_bits: 192
+    nist_category: null
+    cnsa2_approved: false
+    hybrid: false
+    cyclonedx_primitive: key-agree
+  P-521:
+    aliases: ["secp521r1", "ecp521", "NIST-P521", "P521"]
+    family: ECDH
+    function: key_exchange
+    quantum_status: shor_broken
+    classical_bits: 256
+    nist_category: null
+    cnsa2_approved: false
+    hybrid: false
+    cyclonedx_primitive: key-agree
+  MODP-2048:
+    aliases: ["modp2048", "dh14", "group14"]
+    family: DH
+    function: key_exchange
+    quantum_status: shor_broken
+    classical_bits: 112
+    nist_category: null
+    cnsa2_approved: false
+    hybrid: false
+    cyclonedx_primitive: key-agree
+  MODP-3072:
+    aliases: ["modp3072", "dh15", "group15"]
+    family: DH
+    function: key_exchange
+    quantum_status: shor_broken
+    classical_bits: 128
+    nist_category: null
+    cnsa2_approved: false
+    hybrid: false
+    cyclonedx_primitive: key-agree
+  MODP-4096:
+    aliases: ["modp4096", "dh16", "group16"]
+    family: DH
+    function: key_exchange
+    quantum_status: shor_broken
+    classical_bits: 152
+    nist_category: null
+    cnsa2_approved: false
+    hybrid: false
+    cyclonedx_primitive: key-agree
+  ECDHE:
+    aliases: ["ecdhe", "ECDH"]
+    family: ECDH
+    function: key_exchange
+    quantum_status: shor_broken
+    classical_bits: 128
+    nist_category: null
+    cnsa2_approved: false
+    hybrid: false
+    cyclonedx_primitive: key-agree
+  DHE:
+    aliases: ["dhe", "DH"]
+    family: DH
+    function: key_exchange
+    quantum_status: shor_broken
+    classical_bits: 112
+    nist_category: null
+    cnsa2_approved: false
+    hybrid: false
+    cyclonedx_primitive: key-agree
+
+  # Post-quantum and hybrid key encapsulation (quantum-safe)
+  X25519MLKEM768:
+    aliases: ["x25519mlkem768", "X25519_MLKEM768", "X25519Kyber768Draft00"]
+    family: ML-KEM
+    function: key_exchange
+    quantum_status: safe
+    classical_bits: 128
+    nist_category: 3
+    cnsa2_approved: false
+    hybrid: true
+    cyclonedx_primitive: kem
+  SecP256r1MLKEM768:
+    aliases: ["secp256r1mlkem768", "P256_MLKEM768"]
+    family: ML-KEM
+    function: key_exchange
+    quantum_status: safe
+    classical_bits: 128
+    nist_category: 3
+    cnsa2_approved: false
+    hybrid: true
+    cyclonedx_primitive: kem
+  SecP384r1MLKEM1024:
+    aliases: ["secp384r1mlkem1024", "P384_MLKEM1024", "ecp384-ke1_mlkem1024"]
+    family: ML-KEM
+    function: key_exchange
+    quantum_status: safe
+    classical_bits: 192
+    nist_category: 5
+    cnsa2_approved: true
+    hybrid: true
+    cyclonedx_primitive: kem
+  ML-KEM-768:
+    aliases: ["MLKEM768", "mlkem768", "ke1_mlkem768"]
+    family: ML-KEM
+    function: key_exchange
+    quantum_status: safe
+    classical_bits: null
+    nist_category: 3
+    cnsa2_approved: false
+    hybrid: false
+    cyclonedx_primitive: kem
+  ML-KEM-1024:
+    aliases: ["MLKEM1024", "mlkem1024", "ke1_mlkem1024"]
+    family: ML-KEM
+    function: key_exchange
+    quantum_status: safe
+    classical_bits: null
+    nist_category: 5
+    cnsa2_approved: true
+    hybrid: false
+    cyclonedx_primitive: kem
+
+  # Digital signatures (authentication)
+  RSA-SHA256:
+    aliases: ["sha256WithRSAEncryption", "rsa_pss_rsae_sha256", "rsa_pkcs1_sha256"]
+    family: RSA
+    function: authentication
+    quantum_status: shor_broken
+    classical_bits: 112
+    nist_category: null
+    cnsa2_approved: false
+    hybrid: false
+    cyclonedx_primitive: signature
+  RSA-SHA384:
+    aliases: ["sha384WithRSAEncryption", "rsa_pss_rsae_sha384"]
+    family: RSA
+    function: authentication
+    quantum_status: shor_broken
+    classical_bits: 128
+    nist_category: null
+    cnsa2_approved: false
+    hybrid: false
+    cyclonedx_primitive: signature
+  ECDSA-P256:
+    aliases: ["ecdsa-with-SHA256", "ecdsa_secp256r1_sha256", "ECDSA-SHA256"]
+    family: ECDSA
+    function: authentication
+    quantum_status: shor_broken
+    classical_bits: 128
+    nist_category: null
+    cnsa2_approved: false
+    hybrid: false
+    cyclonedx_primitive: signature
+  ECDSA-P384:
+    aliases: ["ecdsa-with-SHA384", "ecdsa_secp384r1_sha384", "ECDSA-SHA384"]
+    family: ECDSA
+    function: authentication
+    quantum_status: shor_broken
+    classical_bits: 192
+    nist_category: null
+    cnsa2_approved: false
+    hybrid: false
+    cyclonedx_primitive: signature
+  Ed25519:
+    aliases: ["ed25519", "ED25519"]
+    family: EdDSA
+    function: authentication
+    quantum_status: shor_broken
+    classical_bits: 128
+    nist_category: null
+    cnsa2_approved: false
+    hybrid: false
+    cyclonedx_primitive: signature
+  ML-DSA-44:
+    aliases: ["MLDSA44", "mldsa44", "id-ml-dsa-44", "2.16.840.1.101.3.4.3.17"]
+    family: ML-DSA
+    function: authentication
+    quantum_status: safe
+    classical_bits: null
+    nist_category: 2
+    cnsa2_approved: false
+    hybrid: false
+    cyclonedx_primitive: signature
+  ML-DSA-65:
+    aliases: ["MLDSA65", "mldsa65", "id-ml-dsa-65", "2.16.840.1.101.3.4.3.18"]
+    family: ML-DSA
+    function: authentication
+    quantum_status: safe
+    classical_bits: null
+    nist_category: 3
+    cnsa2_approved: false
+    hybrid: false
+    cyclonedx_primitive: signature
+  ML-DSA-87:
+    aliases: ["MLDSA87", "mldsa87", "id-ml-dsa-87", "2.16.840.1.101.3.4.3.19"]
+    family: ML-DSA
+    function: authentication
+    quantum_status: safe
+    classical_bits: null
+    nist_category: 5
+    cnsa2_approved: true
+    hybrid: false
+    cyclonedx_primitive: signature
+  # Stateful hash-based signatures (NSA CNSA 2.0 approved for software & firmware signing, SP 800-208)
+  LMS:
+    aliases: ["lms", "HSS-LMS", "hss-lms", "LMS-SHA256", "id-alg-hss-lms-hashsig", "1.2.840.113549.1.9.16.3.17"]
+    family: LMS
+    function: authentication
+    quantum_status: safe
+    classical_bits: null
+    nist_category: 5
+    cnsa2_approved: true
+    hybrid: false
+    cyclonedx_primitive: signature
+  XMSS:
+    aliases: ["xmss", "XMSS-MT", "xmss-mt", "XMSS-SHA2_10_256", "XMSS-SHA2_20_256", "XMSS-SHA512"]
+    family: XMSS
+    function: authentication
+    quantum_status: safe
+    classical_bits: null
+    nist_category: 5
+    cnsa2_approved: true
+    hybrid: false
+    cyclonedx_primitive: signature
+  # Stateless hash-based signatures (NIST FIPS 205; quantum-safe, distinct from CNSA 2.0 LMS/XMSS)
+  SLH-DSA-SHA2-256s:
+    aliases: ["SLH-DSA", "slh-dsa", "SPHINCS+", "SLH-DSA-256", "SLH-DSA-SHA2-256f"]
+    family: SLH-DSA
+    function: authentication
+    quantum_status: safe
+    classical_bits: null
+    nist_category: 5
+    cnsa2_approved: false
+    hybrid: false
+    cyclonedx_primitive: signature
+
+  # Symmetric ciphers and hashes (Grover impact)
+  AES-128-GCM:
+    aliases: ["aes128gcm", "aes128gcm16", "AES_128_GCM"]
+    family: AES
+    function: symmetric
+    quantum_status: grover_weakened
+    classical_bits: 128
+    nist_category: 1
+    cnsa2_approved: false
+    hybrid: false
+    cyclonedx_primitive: ae
+  AES-256-GCM:
+    aliases: ["aes256gcm", "aes256gcm16", "AES_256_GCM"]
+    family: AES
+    function: symmetric
+    quantum_status: safe
+    classical_bits: 256
+    nist_category: 5
+    cnsa2_approved: true
+    hybrid: false
+    cyclonedx_primitive: ae
+  AES-256-CBC:
+    aliases: ["aes256", "aes256cbc", "AES_256_CBC"]
+    family: AES
+    function: symmetric
+    quantum_status: safe
+    classical_bits: 256
+    nist_category: 5
+    cnsa2_approved: false
+    hybrid: false
+    cyclonedx_primitive: block-cipher
+  CHACHA20-POLY1305:
+    aliases: ["chacha20poly1305", "CHACHA20_POLY1305"]
+    family: ChaCha20
+    function: symmetric
+    quantum_status: safe
+    classical_bits: 256
+    nist_category: 5
+    cnsa2_approved: false
+    hybrid: false
+    cyclonedx_primitive: ae
+
+  # Cryptographic hash functions (NSA CNSA 2.0 approves SHA-384 & SHA-512; SHA3-384/512 for HW/boot)
+  MD5:
+    aliases: ["md5", "hmac-md5", "prfmd5"]
+    family: MD5
+    function: hash
+    quantum_status: grover_weakened
+    classical_bits: 64
+    nist_category: null
+    cnsa2_approved: false
+    hybrid: false
+    cyclonedx_primitive: hash
+  SHA-1:
+    aliases: ["sha1", "SHA1", "hmac-sha1", "prfsha1"]
+    family: SHA-1
+    function: hash
+    quantum_status: grover_weakened
+    classical_bits: 80
+    nist_category: null
+    cnsa2_approved: false
+    hybrid: false
+    cyclonedx_primitive: hash
+  SHA-256:
+    aliases: ["sha256", "SHA256", "sha2_256", "hmac-sha256", "prfsha256"]
+    family: SHA-2
+    function: hash
+    quantum_status: grover_weakened
+    classical_bits: 256
+    nist_category: 1
+    cnsa2_approved: false
+    hybrid: false
+    cyclonedx_primitive: hash
+  SHA-384:
+    aliases: ["sha384", "SHA384", "sha2_384", "hmac-sha384", "prfsha384"]
+    family: SHA-2
+    function: hash
+    quantum_status: safe
+    classical_bits: 384
+    nist_category: 3
+    cnsa2_approved: true
+    hybrid: false
+    cyclonedx_primitive: hash
+  SHA-512:
+    aliases: ["sha512", "SHA512", "sha2_512", "hmac-sha512", "prfsha512"]
+    family: SHA-2
+    function: hash
+    quantum_status: safe
+    classical_bits: 512
+    nist_category: 5
+    cnsa2_approved: true
+    hybrid: false
+    cyclonedx_primitive: hash
+  SHA3-384:
+    aliases: ["sha3_384", "sha3-384"]
+    family: SHA-3
+    function: hash
+    quantum_status: safe
+    classical_bits: 384
+    nist_category: 3
+    cnsa2_approved: true
+    hybrid: false
+    cyclonedx_primitive: hash
+  SHA3-512:
+    aliases: ["sha3_512", "sha3-512"]
+    family: SHA-3
+    function: hash
+    quantum_status: safe
+    classical_bits: 512
+    nist_category: 5
+    cnsa2_approved: true
+    hybrid: false
+    cyclonedx_primitive: hash
+
+  # Protocols (tracked as protocol-function assets)
+  TLS-1.0:
+    aliases: ["TLSv1", "TLSv1.0", "tls1.0", "TLS1_0"]
+    family: TLS
+    function: protocol
+    quantum_status: shor_broken
+    classical_bits: null
+    nist_category: null
+    cnsa2_approved: false
+    hybrid: false
+    cyclonedx_primitive: other
+  TLS-1.1:
+    aliases: ["TLSv1.1", "tls1.1", "TLS1_1"]
+    family: TLS
+    function: protocol
+    quantum_status: shor_broken
+    classical_bits: null
+    nist_category: null
+    cnsa2_approved: false
+    hybrid: false
+    cyclonedx_primitive: other
+  TLS-1.2:
+    aliases: ["TLSv1.2", "tls1.2", "TLS1_2"]
+    family: TLS
+    function: protocol
+    quantum_status: shor_broken
+    classical_bits: null
+    nist_category: null
+    cnsa2_approved: false
+    hybrid: false
+    cyclonedx_primitive: other
+  TLS-1.3:
+    aliases: ["TLSv1.3", "tls1.3", "TLS1_3"]
+    family: TLS
+    function: protocol
+    quantum_status: safe
+    classical_bits: null
+    nist_category: null
+    cnsa2_approved: true
+    hybrid: false
+    cyclonedx_primitive: other
+  IKEv2:
+    aliases: ["ikev2", "IKE2"]
+    family: IKE
+    function: protocol
+    quantum_status: safe
+    classical_bits: null
+    nist_category: null
+    cnsa2_approved: true
+    hybrid: false
+    cyclonedx_primitive: other

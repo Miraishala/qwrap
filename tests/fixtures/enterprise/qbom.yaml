@@ -1,0 +1,27 @@
+boundaries:
+  untrusted_paths:
+    - "nginx/**"
+    - "ipsec/**"
+  trusted_paths:
+    - "envoy/**"
+
+gate:
+  fail_on: high
+
+risk:
+  crqc_estimate_date: 2033-01-01
+  shelf_life_years: 6
+  migration_years: 2
+  blocker_migration_years:
+    protocol: 3
+    vendor: 4
+    hardware: 7
+    non_updatable: 10
+
+owners:
+  - match: ["terraform/**", "k8s/**", "nginx/**"]
+    team: payments
+    shelf_life_years: 10
+  - match: ["ipsec/**"]
+    team: netops
+    shelf_life_years: 8

@@ -1,0 +1,21 @@
+# Policy driving the docker-compose PQC encapsulation lab.
+# Regenerate lab gateway config via:
+#   qwrap generate --policy lab/qbom-policy.yaml --output lab/generated
+version: "1.0.0"
+default_profile: cnsa2-hybrid
+
+workloads:
+  - name: lab-edge
+    target: nginx
+    mode: gateway_wrap
+    profile: cnsa2-hybrid
+    topology: ingress
+    sunset: 2030-12-31
+    identity: xfcc
+    pqc_required: true
+    listen_port: 8443
+    server_name: pqc-gw
+    upstream: https://legacy-svc:8443
+    cert_path: /certs/gw.crt
+    key_path: /certs/gw.key
+    client_ca_path: /certs/ca.crt

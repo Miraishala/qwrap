@@ -1,0 +1,32 @@
+// Jenkins Pipeline snippet for QWrap (non-root, read-only container)
+pipeline {
+  agent any
+  stages {
+    stage('QWrap Quantum Risk Gate') {
+      steps {
+        script {
+          def rc = sh(
+            returnStatus: true,
+            script: '''
+              mkdir -p qwrap-out
+              docker run --rm --read-only --tmpfs /tmp \
+                -v "$PWD:/workspace:ro" \
+                -v "$PWD/qwrap-out:/out" \
+                ghcr.io/miraishala/qwrap:0.1.0 \
+                run /workspace \
+                --config /workspace/qwrap.yaml \
+                --baseline /workspace/.qwrap-baseline.json \
+                --offline \
+                --format junit \
+                --output /out/qwrap-junit.xml
+            '''
+          )
+          junit allowEmptyResults: true, testResults: 'qwrap-out/qwrap-junit.xml'
+          if (rc != 0) {
+            error("qwrap failed with exit code ${rc} (1=gate, 2=config, 3=scan, 4=verify)")
+          }
+        }
+      }
+    }
+  }
+}

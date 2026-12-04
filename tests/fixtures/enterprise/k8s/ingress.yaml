@@ -1,0 +1,25 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: checkout-ingress
+  namespace: payments
+  annotations:
+    nginx.ingress.kubernetes.io/ssl-protocols: "TLSv1.2 TLSv1.3"
+    nginx.ingress.kubernetes.io/ssl-ecdh-curve: "X25519:P-256"
+spec:
+  tls:
+    - hosts:
+        - checkout.example.com
+      secretName: checkout-tls
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: legacy-proxy
+  namespace: payments
+spec:
+  template:
+    spec:
+      containers:
+        - name: proxy
+          image: nginx:1.25-bookworm

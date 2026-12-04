@@ -1,0 +1,58 @@
+# GitHub Actions CI snippet for QWrap (qwrap)
+# Copy to .github/workflows/qwrap.yml
+name: QWrap Quantum Risk Gate
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+  security-events: write
+  pull-requests: write
+
+jobs:
+  qwrap-gate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Run qwrap (SARIF + Markdown + Baseline Gate)
+        id: qwrap
+        continue-on-error: true
+        run: |
+          docker run --rm --read-only --tmpfs /tmp \
+            -v "${{ github.workspace }}:/workspace:ro" \
+            -v "${{ runner.temp }}/qwrap-out:/out" \
+            ghcr.io/miraishala/qwrap:0.1.0 \
+            run /workspace \
+            --config /workspace/qwrap.yaml \
+            --baseline /workspace/.qwrap-baseline.json \
+            --offline \
+            --format sarif \
+            --output /out/qwrap.sarif
+          echo "exit_code=$?" >> "$GITHUB_OUTPUT"
+
+          docker run --rm --read-only --tmpfs /tmp \
+            -v "${{ github.workspace }}:/workspace:ro" \
+            -v "${{ runner.temp }}/qwrap-out:/out" \
+            ghcr.io/miraishala/qwrap:0.1.0 \
+            run /workspace \
+            --config /workspace/qwrap.yaml \
+            --offline \
+            --format markdown \
+            --output /out/qwrap-summary.md || true
+
+      - name: Upload SARIF to GitHub Code Scanning
+        if: always()
+        uses: github/codeql-action/upload-sarif@v3
+        with:
+          sarif_file: ${{ runner.temp }}/qwrap-out/qwrap.sarif
+
+      - name: Publish Step Summary
+        if: always()
+        run: cat "${{ runner.temp }}/qwrap-out/qwrap-summary.md" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Enforce qwrap Exit Code
+        run: exit "${{ steps.qwrap.outputs.exit_code }}"

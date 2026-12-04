@@ -1,0 +1,51 @@
+# Example qbom-policy.yaml: declarative encapsulation and native-PQC progression policy.
+# Moving a workload from gateway_wrap -> native_pqc is a single-line change to `mode`.
+version: "1.0.0"
+default_profile: cnsa2-hybrid
+
+workloads:
+  - name: payments-edge
+    target: nginx
+    mode: gateway_wrap
+    profile: cnsa2-hybrid
+    topology: ingress
+    sunset: 2029-12-31
+    identity: xfcc
+    pqc_required: true
+    listen_port: 8443
+    server_name: payments.example.com
+    upstream: https://legacy-svc:443
+
+  - name: public-envoy
+    target: envoy
+    mode: gateway_wrap
+    profile: commercial-hybrid
+    topology: ingress
+    sunset: 2030-06-30
+    identity: spiffe
+    pqc_required: true
+    listen_port: 8443
+    server_name: api.example.com
+    upstream_host: legacy-api
+    upstream_port: 443
+
+  - name: inter-dc-vpn
+    target: strongswan
+    mode: gateway_wrap
+    profile: cnsa2-hybrid
+    topology: paired
+    sunset: 2030-12-31
+    identity: spiffe
+    server_name: gw-dc1.example.com
+    upstream_host: gw-dc2.example.com
+
+  - name: payments-k8s-gw
+    target: kubernetes
+    mode: gateway_wrap
+    profile: cnsa2-hybrid
+    topology: ingress
+    sunset: 2029-12-31
+    identity: xfcc
+    replicas: 2
+    namespace: payments
+    tls_secret_name: payments-pqc-tls

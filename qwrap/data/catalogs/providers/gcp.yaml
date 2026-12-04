@@ -1,0 +1,42 @@
+catalog: provider
+provider: gcp
+version: "1.0.0"
+resources:
+  - type: google_compute_ssl_policy
+    category: web_cloud
+    tls_policy_attr: profile
+    min_tls_attr: min_tls_version
+    default_policy: COMPATIBLE
+    exposure_default: untrusted
+    wrap_via: managed_edge_policy
+
+tls_policies:
+  COMPATIBLE:
+    min_protocol: tls1.0
+    max_protocol: tls1.3
+    key_exchange: ["X25519", "P-256", "RSA-2048"]
+    pqc_supported: false
+    cnsa2_compliant: false
+  MODERN:
+    min_protocol: tls1.2
+    max_protocol: tls1.3
+    key_exchange: ["X25519MLKEM768", "X25519", "P-256"]
+    pqc_supported: true
+    cnsa2_compliant: false
+  RESTRICTED:
+    min_protocol: tls1.2
+    max_protocol: tls1.3
+    key_exchange: ["X25519MLKEM768", "P-256", "P-384"]
+    pqc_supported: true
+    cnsa2_compliant: false
+  TLS_1_3_PQ:
+    min_protocol: tls1.3
+    max_protocol: tls1.3
+    key_exchange: ["X25519MLKEM768"]
+    pqc_supported: true
+    cnsa2_compliant: false
+
+recommended_policies:
+  commercial-hybrid: RESTRICTED
+  cnsa2-hybrid: null
+  cnsa2-pure: null

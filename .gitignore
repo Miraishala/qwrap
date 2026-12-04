@@ -1,0 +1,43 @@
+# Python environments & caches
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+dist/
+build/
+wheels/
+
+# Test, lint & type-check caches
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.tox/
+
+# QWrap runtime & generated outputs
+qwrap-audit.jsonl
+qbom-audit.jsonl
+qwrap-generated/
+qbom-generated/
+*.sarif
+
+# Secrets & local env
+.env
+.env.*
+*.key
+*.pem.priv
+
+# OS & editor junk
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.swp
+*.swo
+*.log
